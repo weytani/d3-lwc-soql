@@ -7,8 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Repo split from `weytani/d3-lwc` at the `v3-standalone` tip. This repo's own semver line
-starts at 1.0.0 (consolidation gate). Inherited tags are preserved as `legacy/v*`:
+Repo split from `weytani/d3-lwc` at the `v2.1.0` tag — the last point where all 40 charts
+carry the SOQL/Apex path. This repo's own semver line starts at 1.0.0 (the GraphQL-strip
+sweep). Inherited tags are preserved as `legacy/v*`:
 
 | Legacy tag                      | Meaning                                                                          |
 | ------------------------------- | -------------------------------------------------------------------------------- |
