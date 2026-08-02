@@ -1,3 +1,25 @@
+# d3-lwc-soql
+
+In this repo the agent is **QUERYSAURUS WRECKS** and David is **Bigg DR SOQLSLAM**.
+
+Split 2026-08-02 from `weytani/d3-lwc` (now archived) at the `v2.1.0` tag — the last point
+where all 40 charts carry the SOQL/Apex path. Inherited release tags live under `legacy/*`.
+Sibling repo: `weytani/d3-lwc-graphql` (standalone GraphQL-only line). Development happens
+on `main`; other inherited branches are inert history.
+
+**What this repo is:** the shared-module Apex/SOQL chart library — `recordCollection` and
+`soqlQuery` via `D3ChartController`, server-side aggregation endpoints, shared `d3Lib`/
+`dataService`/`themeService`/`chartUtils`. Roadmap: v1.0.0 = strip the hybrid GraphQL path
+(`graphqlService`, per-chart `fetchMode`) from all 40 charts; v1.1.0 = backport the v3 §4.3
+render-orchestration hardening. This repo keeps the agentforce-dev sync
+(`scripts/sync-to-agentforce.sh`).
+
+- Program of record: `docs/superpowers/specs/2026-08-02-repo-split-soql-graphql-design.md`
+- NOTE: the sections below predate the split — architecture/sync/gotcha sections remain
+  accurate; graphQL/fetchMode mentions describe the hybrid state the strip sweep removes.
+
+---
+
 # CLAUDE.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.

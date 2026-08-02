@@ -1,3 +1,10 @@
+> **Repo split (2026-08-02):** this is **d3-lwc-soql** — the shared-module Apex/SOQL line
+> of the former `weytani/d3-lwc` (archived). 40 charts, `soqlQuery` + `recordCollection`
+> data paths, server-side aggregation. For the standalone GraphQL-only line, see
+> [`weytani/d3-lwc-graphql`](https://github.com/weytani/d3-lwc-graphql). Inherited release
+> tags preserved as `legacy/*`; the hybrid GraphQL path is being stripped for this repo's
+> v1.0.0.
+
 # Salesforce D3.js Chart Component Library
 
 A complete suite of 40 Lightning Web Components (LWC) that wrap D3.js charts for use in Salesforce App Builder, Experience Builder, and Screen Flows. Components are drag-and-drop ready, capable of ingesting raw Salesforce record collections, and intelligently handle aggregation via server-side SOQL GROUP BY (preferred) or client-side JavaScript (fallback).
