@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3Choropleth Lightning Web Component.
+// ABOUTME: Unit tests for the d3ChoroplethSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, GeoJSON loading, config, rendering, responsive behavior, and layout retry.
 
 import { createElement } from "lwc";
-import D3Choropleth from "c/d3Choropleth";
+import D3ChoroplethSoql from "c/d3ChoroplethSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -309,7 +309,7 @@ const createMockD3 = () => {
   return mockD3;
 };
 
-describe("c-d3-choropleth", () => {
+describe("c-d3-choropleth-soql", () => {
   let element;
   let mockD3;
 
@@ -356,8 +356,8 @@ describe("c-d3-choropleth", () => {
 
   // Helper to create element with default props
   async function createChart(props = {}) {
-    element = createElement("c-d3-choropleth", {
-      is: D3Choropleth
+    element = createElement("c-d3-choropleth-soql", {
+      is: D3ChoroplethSoql
     });
 
     Object.assign(element, {
@@ -388,8 +388,8 @@ describe("c-d3-choropleth", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-choropleth", {
-        is: D3Choropleth
+      element = createElement("c-d3-choropleth-soql", {
+        is: D3ChoroplethSoql
       });
       element.regionField = "BillingState";
       element.recordCollection = SAMPLE_STATE_DATA;

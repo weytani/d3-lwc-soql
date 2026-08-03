@@ -1,6 +1,6 @@
-// ABOUTME: D3 Choropleth Map Lightning Web Component for geographic data visualization.
+// ABOUTME: D3 Choropleth Map (SOQL) Lightning Web Component for geographic data visualization.
 // ABOUTME: Displays regions colored by aggregated values, supporting US states, world maps, or custom GeoJSON.
-import { LightningElement, api, track, wire } from "lwc";
+import { LightningElement, api, track } from "lwc";
 import { loadD3 } from "c/d3Lib";
 import {
   prepareData,
@@ -24,13 +24,6 @@ import {
 import { NavigationMixin } from "lightning/navigation";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import US_STATES from "@salesforce/resourceUrl/usStates";
-import { gql, graphql } from "lightning/graphql";
-import {
-  buildAggregateQuery,
-  normalizeAggregate,
-  buildRecordQuery,
-  normalizeRecordsGeneric
-} from "c/graphqlService";
 
 // Maximum regions to process
 const MAX_REGIONS = CHART_LIMITS.CHOROPLETH;
@@ -102,7 +95,9 @@ const US_STATE_CODES = Object.fromEntries(
   ])
 );
 
-export default class D3Choropleth extends NavigationMixin(LightningElement) {
+export default class D3ChoroplethSoql extends NavigationMixin(
+  LightningElement
+) {
   // ═══════════════════════════════════════════════════════════════
   // PUBLIC API PROPERTIES
   // ═══════════════════════════════════════════════════════════════
@@ -196,12 +191,6 @@ export default class D3Choropleth extends NavigationMixin(LightningElement) {
 
   /** Advanced configuration JSON */
   @api advancedConfig = "{}";
-
-  /** Fetch-mode selector: "auto" (default, existing priority order), "apex", or "graphql". */
-  @api fetchMode = "auto";
-
-  /** Structured filter for the GraphQL path: { field, operator, value }. */
-  @api graphqlFilter;
 
   // ═══════════════════════════════════════════════════════════════
   // TRACKED STATE
@@ -311,103 +300,9 @@ export default class D3Choropleth extends NavigationMixin(LightningElement) {
     return this.highColor;
   }
 
-  // ═══════════════════════════════════════════════════════════════
-  // GRAPHQL SELF-FETCH PATH (Approach A — additive)
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Reactive GraphQL query for the self-fetch path. Returns undefined (so the
-   * wire is skipped) unless fetchMode is "graphql" and objectApiName/regionField/
-   * operation are set. CT-AGG: regionField -> groupByField, valueField, operation.
-   * Count has no server aggregate, so it fetches bounded raw region-field rows
-   * instead, fed through the existing client aggregateData() computation.
-   * NOTE: the server-aggregate (non-Count) branch returns [{label,value}] with
-   * no raw rows, so drill-down navigation (which needs a specific record's Id)
-   * has nothing to navigate to under graphql mode — region-level events
-   * (label/value) still fire; see _applyAggregatedRegions.
-   */
-  get gqlQuery() {
-    if (this.fetchMode !== "graphql") return undefined;
-    if (!this.objectApiName || !this.regionField || !this.operation) {
-      return undefined;
-    }
-    let queryString;
-    try {
-      if (this.operation === OPERATIONS.COUNT) {
-        queryString = buildRecordQuery({
-          objectApiName: this.objectApiName,
-          fields: [this.regionField],
-          filter: this.graphqlFilter,
-          first: this.recordLimit || MAX_REGIONS * 10
-        });
-      } else {
-        if (!this.valueField) return undefined;
-        queryString = buildAggregateQuery({
-          objectApiName: this.objectApiName,
-          groupByField: this.regionField,
-          valueField: this.valueField,
-          operation: this.operation,
-          filter: this.graphqlFilter,
-          first: this.recordLimit || MAX_REGIONS
-        });
-      }
-    } catch {
-      // Unsupported operation/config: leave the wire un-provisioned; error surfaces below.
-      return undefined;
-    }
-    return gql`
-      ${queryString}
-    `;
-  }
-
-  @wire(graphql, { query: "$gqlQuery" })
-  wiredAggregate({ data, errors }) {
-    if (this.fetchMode !== "graphql") return;
-    if (errors) {
-      this.error = this._formatGqlErrors(errors);
-      this.isLoading = false;
-      return;
-    }
-    if (!data) return; // initial undefined emission
-    try {
-      if (this.operation === OPERATIONS.COUNT) {
-        const records = normalizeRecordsGeneric(data, {
-          objectApiName: this.objectApiName,
-          fields: [this.regionField]
-        });
-        const aggregated = aggregateData(
-          records,
-          this.regionField,
-          this.valueField,
-          this.operation
-        );
-        this._applyAggregatedRegions(aggregated, records);
-      } else {
-        const aggregated = normalizeAggregate(data, {
-          objectApiName: this.objectApiName,
-          groupByField: this.regionField,
-          valueField: this.valueField,
-          operation: this.operation
-        });
-        this._applyAggregatedRegions(aggregated, []);
-      }
-      this.error = null;
-      this.chartRendered = false; // force renderedCallback to re-initialize the SVG
-    } catch (e) {
-      this.error = e.message;
-    }
-    this.isLoading = false;
-  }
-
-  _formatGqlErrors(errors) {
-    const list = Array.isArray(errors) ? errors : [errors];
-    return list.map((e) => e?.message || e).join("; ") || "GraphQL error";
-  }
-
   /**
    * Builds this.chartData (normalized region key -> {label,value,originalRecords})
    * and this._valueExtent from an already-aggregated [{label,value}] list.
-   * Shared by loadData()'s client-aggregation path and the graphql wire.
    * @param {Array} aggregated - [{label, value}]
    * @param {Array} rawRecords - underlying rows to attribute to each region
    *   for drill-down navigation (empty when none are available, e.g. a
@@ -445,7 +340,7 @@ export default class D3Choropleth extends NavigationMixin(LightningElement) {
       await this.loadData();
     } catch (e) {
       this.error = e.message || "Failed to initialize chart";
-      console.error("D3Choropleth initialization error:", e);
+      console.error("D3ChoroplethSoql initialization error:", e);
     } finally {
       this.isLoading = false;
     }
@@ -663,11 +558,6 @@ export default class D3Choropleth extends NavigationMixin(LightningElement) {
   // ═══════════════════════════════════════════════════════════════
 
   async loadData() {
-    // GraphQL path is handled reactively by the @wire(graphql) — nothing to do here.
-    if (this.fetchMode === "graphql") {
-      return;
-    }
-
     let rawData = [];
 
     if (this.recordCollection && this.recordCollection.length > 0) {
