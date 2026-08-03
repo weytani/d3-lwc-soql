@@ -2,7 +2,7 @@
 // ABOUTME: Covers data processing, zone coloring, compact mode, min/max, formatting, navigation, layout retry, and edge cases.
 
 import { createElement } from "lwc";
-import D3Gauge from "c/d3Gauge";
+import D3GaugeSoql from "c/d3GaugeSoql";
 import { loadD3 } from "c/d3Lib";
 import { getColor } from "c/themeService";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
@@ -94,7 +94,7 @@ const createMockD3 = () => ({
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("d3Gauge", () => {
+describe("d3GaugeSoql", () => {
   let mockD3;
   let consoleErrorSpy;
   let consoleWarnSpy;
@@ -129,7 +129,7 @@ describe("d3Gauge", () => {
 
   // Helper to create and wait for component
   const createComponent = async (props = {}) => {
-    const element = createElement("c-d3-gauge", { is: D3Gauge });
+    const element = createElement("c-d3-gauge-soql", { is: D3GaugeSoql });
     Object.assign(element, { valueField: "Amount", ...props });
     document.body.appendChild(element);
 
@@ -152,7 +152,7 @@ describe("d3Gauge", () => {
     });
 
     it("shows loading state initially", () => {
-      const el = createElement("c-d3-gauge", { is: D3Gauge });
+      const el = createElement("c-d3-gauge-soql", { is: D3GaugeSoql });
       el.valueField = "Amount";
       document.body.appendChild(el);
 
@@ -950,7 +950,7 @@ describe("d3Gauge", () => {
 
       // No console warnings should be emitted for empty string
       const gaugeWarnings = consoleWarnSpy.mock.calls.filter((call) =>
-        String(call[0]).includes("D3Gauge")
+        String(call[0]).includes("D3GaugeSoql")
       );
       expect(gaugeWarnings.length).toBe(0);
     });
@@ -971,7 +971,7 @@ describe("d3Gauge", () => {
 
       // No warnings for null
       const gaugeWarnings = consoleWarnSpy.mock.calls.filter((call) =>
-        String(call[0]).includes("D3Gauge")
+        String(call[0]).includes("D3GaugeSoql")
       );
       expect(gaugeWarnings.length).toBe(0);
     });
@@ -988,7 +988,7 @@ describe("d3Gauge", () => {
 
       // Invalid JSON triggers console.warn in parsedConfig getter
       const gaugeWarnings = consoleWarnSpy.mock.calls.filter((call) =>
-        String(call[0]).includes("D3Gauge")
+        String(call[0]).includes("D3GaugeSoql")
       );
       expect(gaugeWarnings.length).toBeGreaterThan(0);
 

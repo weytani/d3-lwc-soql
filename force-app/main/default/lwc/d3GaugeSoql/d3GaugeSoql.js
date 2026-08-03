@@ -1,10 +1,9 @@
-// ABOUTME: D3 Gauge Chart Lightning Web Component for single KPI visualization.
+// ABOUTME: D3 Gauge Chart (SOQL) Lightning Web Component for single KPI visualization.
 // ABOUTME: Displays a value as a half-circle gauge with zones, tooltips, and navigation.
-import { LightningElement, api, wire } from "lwc";
+import { LightningElement, api } from "lwc";
 import { NavigationMixin } from "lightning/navigation";
 import { loadD3 } from "c/d3Lib";
 import { getColor } from "c/themeService";
-import { CHART_LIMITS } from "c/dataService";
 import {
   formatNumber,
   formatCurrency,
@@ -17,10 +16,8 @@ import {
   applySvgA11y
 } from "c/chartUtils";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
-import { gql, graphql } from "lightning/graphql";
-import { buildRecordQuery, normalizeRecordsGeneric } from "c/graphqlService";
 
-export default class D3Gauge extends NavigationMixin(LightningElement) {
+export default class D3GaugeSoql extends NavigationMixin(LightningElement) {
   // ===== DATA SOURCE PROPERTIES =====
   @api recordCollection = [];
   @api soqlQuery = "";
@@ -35,15 +32,6 @@ export default class D3Gauge extends NavigationMixin(LightningElement) {
 
   // ===== NAVIGATION PROPERTY =====
   @api targetRecordId = "";
-
-  /** Object API name for the GraphQL self-fetch path. */
-  @api objectApiName = "";
-
-  /** Fetch-mode selector: "auto" (default, existing priority order), "apex", or "graphql". */
-  @api fetchMode = "auto";
-
-  /** Structured filter for the GraphQL path: { field, operator, value }. */
-  @api graphqlFilter;
 
   // ===== INTERNAL STATE =====
   d3 = null;
@@ -80,7 +68,7 @@ export default class D3Gauge extends NavigationMixin(LightningElement) {
     try {
       return JSON.parse(this.advancedConfig);
     } catch (e) {
-      console.warn("D3Gauge: Invalid advancedConfig JSON:", e);
+      console.warn("D3GaugeSoql: Invalid advancedConfig JSON:", e);
       return {};
     }
   }
@@ -105,62 +93,6 @@ export default class D3Gauge extends NavigationMixin(LightningElement) {
     }
   }
 
-  // ===== GRAPHQL SELF-FETCH PATH (Approach A — additive, CT-REC) =====
-
-  /**
-   * Reactive GraphQL query for the self-fetch path. Returns undefined (so the wire
-   * is skipped) unless fetchMode is "graphql" and objectApiName/valueField are set.
-   * The gauge only ever displays the first matching record's value, so the fetch
-   * is bounded to CHART_LIMITS.GAUGE (1) rather than a general record limit.
-   */
-  get gqlQuery() {
-    if (this.fetchMode !== "graphql") return undefined;
-    if (!this.objectApiName || !this.valueField) return undefined;
-    let queryString;
-    try {
-      queryString = buildRecordQuery({
-        objectApiName: this.objectApiName,
-        fields: [this.valueField],
-        filter: this.graphqlFilter,
-        first: CHART_LIMITS.GAUGE
-      });
-    } catch {
-      // Unsupported config: leave the wire un-provisioned; error surfaces below.
-      return undefined;
-    }
-    return gql`
-      ${queryString}
-    `;
-  }
-
-  @wire(graphql, { query: "$gqlQuery" })
-  wiredRecord({ data, errors }) {
-    if (this.fetchMode !== "graphql") return;
-    if (errors) {
-      this.error = this._formatGqlErrors(errors);
-      this.isLoading = false;
-      return;
-    }
-    if (!data) return; // initial undefined emission
-    try {
-      const records = normalizeRecordsGeneric(data, {
-        objectApiName: this.objectApiName,
-        fields: [this.valueField]
-      });
-      this.processData(records);
-      this.error = null;
-      this.chartRendered = false; // force renderedCallback to re-initialize the SVG
-    } catch (e) {
-      this.error = e.message;
-    }
-    this.isLoading = false;
-  }
-
-  _formatGqlErrors(errors) {
-    const list = Array.isArray(errors) ? errors : [errors];
-    return list.map((e) => e?.message || e).join("; ") || "GraphQL error";
-  }
-
   // ===== LIFECYCLE =====
   async connectedCallback() {
     try {
@@ -168,7 +100,7 @@ export default class D3Gauge extends NavigationMixin(LightningElement) {
       await this.loadData();
     } catch (e) {
       this.error = e.message || "Failed to initialize chart";
-      console.error("D3Gauge initialization error:", e);
+      console.error("D3GaugeSoql initialization error:", e);
     } finally {
       this.isLoading = false;
     }
@@ -238,11 +170,6 @@ export default class D3Gauge extends NavigationMixin(LightningElement) {
 
   // ===== DATA LOADING =====
   async loadData() {
-    // GraphQL path is handled reactively by the @wire(graphql) — nothing to do here.
-    if (this.fetchMode === "graphql") {
-      return;
-    }
-
     // Priority: recordCollection > soqlQuery
     if (this.recordCollection && this.recordCollection.length > 0) {
       this.processData(this.recordCollection);

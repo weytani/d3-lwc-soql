@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3Gauge using real themeService and chartUtils modules.
-// ABOUTME: Validates format pipeline, color flow, and tooltip integration between d3Gauge and its dependencies.
+// ABOUTME: Integration tests for d3GaugeSoql using real themeService and chartUtils modules.
+// ABOUTME: Validates format pipeline, color flow, and tooltip integration between d3GaugeSoql and its dependencies.
 
 import { createElement } from "lwc";
-import D3Gauge from "c/d3Gauge";
+import D3GaugeSoql from "c/d3GaugeSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -93,7 +93,7 @@ const createMockD3 = () => {
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 const createGauge = async (props = {}) => {
-  const element = createElement("c-d3-gauge", { is: D3Gauge });
+  const element = createElement("c-d3-gauge-soql", { is: D3GaugeSoql });
   Object.assign(element, { valueField: "Amount", ...props });
   document.body.appendChild(element);
   await flushPromises();
@@ -132,7 +132,7 @@ global.ResizeObserver = class ResizeObserver {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("d3Gauge integration tests", () => {
+describe("d3GaugeSoql integration tests", () => {
   let mockD3;
 
   beforeEach(() => {

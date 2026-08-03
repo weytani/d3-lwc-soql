@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the d3Gauge LWC component.
+// ABOUTME: End-to-end lifecycle tests for the d3GaugeSoql LWC component.
 // ABOUTME: Verifies full render pipelines, SOQL fetch, navigation, formatting, and error states with real chartUtils and themeService.
 
 import { createElement } from "lwc";
-import D3Gauge from "c/d3Gauge";
+import D3GaugeSoql from "c/d3GaugeSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -120,11 +120,11 @@ let consoleWarnSpy;
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 // ═══════════════════════════════════════════════════════════════════
-// Helper: create and render a d3Gauge component
+// Helper: create and render a d3GaugeSoql component
 // ═══════════════════════════════════════════════════════════════════
 
 async function createGauge(props = {}) {
-  const element = createElement("c-d3-gauge", { is: D3Gauge });
+  const element = createElement("c-d3-gauge-soql", { is: D3GaugeSoql });
 
   // Apply default + override props
   Object.assign(element, {
@@ -150,7 +150,7 @@ async function createGauge(props = {}) {
 // Test suites
 // ═══════════════════════════════════════════════════════════════════
 
-describe("d3Gauge e2e", () => {
+describe("d3GaugeSoql e2e", () => {
   let mockD3;
 
   beforeEach(() => {
