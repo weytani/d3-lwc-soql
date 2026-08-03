@@ -2,7 +2,7 @@
 // ABOUTME: Only D3, Apex, and NavigationMixin are mocked; aggregation and color logic run for real.
 
 import { createElement } from "lwc";
-import D3NormalizedBar from "c/d3NormalizedBar";
+import D3NormalizedBarSoql from "c/d3NormalizedBarSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -94,7 +94,7 @@ const SERIES_DATA = [
 
 const flushPromises = () => new Promise(process.nextTick);
 
-describe("c-d3-normalized-bar integration", () => {
+describe("c-d3-normalized-bar-soql integration", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -133,8 +133,8 @@ describe("c-d3-normalized-bar integration", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-normalized-bar", {
-      is: D3NormalizedBar
+    element = createElement("c-d3-normalized-bar-soql", {
+      is: D3NormalizedBarSoql
     });
 
     Object.assign(element, {

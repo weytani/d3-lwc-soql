@@ -2,7 +2,7 @@
 // ABOUTME: Verifies full pipeline: D3 load, multi-group aggregation, always-normalized rendering, and cleanup.
 
 import { createElement } from "lwc";
-import D3NormalizedBar from "c/d3NormalizedBar";
+import D3NormalizedBarSoql from "c/d3NormalizedBarSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -113,8 +113,8 @@ function flushPromises() {
 let consoleErrorSpy;
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-normalized-bar", {
-    is: D3NormalizedBar
+  const element = createElement("c-d3-normalized-bar-soql", {
+    is: D3NormalizedBarSoql
   });
 
   Object.assign(element, {
@@ -132,7 +132,7 @@ async function createChart(props = {}) {
   return element;
 }
 
-describe("c-d3-normalized-bar e2e", () => {
+describe("c-d3-normalized-bar-soql e2e", () => {
   let mockD3;
 
   beforeEach(() => {
