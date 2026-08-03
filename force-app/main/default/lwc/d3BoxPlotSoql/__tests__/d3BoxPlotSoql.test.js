@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3BoxPlot Lightning Web Component.
+// ABOUTME: Unit tests for the d3BoxPlotSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data grouping, quartile computation, rendering, tooltips, orientation, and error handling.
 
 import { createElement } from "lwc";
-import D3BoxPlot from "c/d3BoxPlot";
+import D3BoxPlotSoql from "c/d3BoxPlotSoql";
 import { loadD3 } from "c/d3Lib";
 import { computeQuartiles, CHART_LIMITS } from "c/dataService";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
@@ -158,7 +158,7 @@ const SPECIAL_CHAR_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-box-plot", () => {
+describe("c-d3-box-plot-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -203,8 +203,8 @@ describe("c-d3-box-plot", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-box-plot", {
-      is: D3BoxPlot
+    element = createElement("c-d3-box-plot-soql", {
+      is: D3BoxPlotSoql
     });
 
     Object.assign(element, {
@@ -229,8 +229,8 @@ describe("c-d3-box-plot", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-box-plot", {
-        is: D3BoxPlot
+      element = createElement("c-d3-box-plot-soql", {
+        is: D3BoxPlotSoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
@@ -272,15 +272,15 @@ describe("c-d3-box-plot", () => {
     });
 
     it("sets default groupByField to StageName", () => {
-      element = createElement("c-d3-box-plot", {
-        is: D3BoxPlot
+      element = createElement("c-d3-box-plot-soql", {
+        is: D3BoxPlotSoql
       });
       expect(element.groupByField).toBe("StageName");
     });
 
     it("sets default valueField to Amount", () => {
-      element = createElement("c-d3-box-plot", {
-        is: D3BoxPlot
+      element = createElement("c-d3-box-plot-soql", {
+        is: D3BoxPlotSoql
       });
       expect(element.valueField).toBe("Amount");
     });
@@ -385,7 +385,7 @@ describe("c-d3-box-plot", () => {
         Amount: i * 10
       }));
 
-      element = createElement("c-d3-box-plot", { is: D3BoxPlot });
+      element = createElement("c-d3-box-plot-soql", { is: D3BoxPlotSoql });
       Object.assign(element, {
         groupByField: "StageName",
         valueField: "Amount",
@@ -1194,7 +1194,7 @@ describe("c-d3-box-plot", () => {
     });
 
     it("showChart is false when loading", () => {
-      element = createElement("c-d3-box-plot", { is: D3BoxPlot });
+      element = createElement("c-d3-box-plot-soql", { is: D3BoxPlotSoql });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
       document.body.appendChild(element);
