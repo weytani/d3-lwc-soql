@@ -31,7 +31,11 @@
     <!-- Chart Container (has data) -->
     <template lwc:elseif={hasData}>
       <!-- Chart -->
-      <div class="chart-container" lwc:dom="manual" style={containerStyle}></div>
+      <div
+        class="chart-container"
+        lwc:dom="manual"
+        style={containerStyle}
+      ></div>
     </template>
 
     <!-- No Data State -->

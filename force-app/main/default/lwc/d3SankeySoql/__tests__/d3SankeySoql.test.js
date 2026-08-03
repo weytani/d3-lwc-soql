@@ -1,5 +1,5 @@
 import { createElement } from "lwc";
-import D3Sankey from "c/d3Sankey";
+import D3SankeySoql from "c/d3SankeySoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -172,7 +172,7 @@ const DATA_WITH_NULLS = [
   { Id: "003", Source: "B", Target: null, Value: 150 }
 ];
 
-describe("c-d3-sankey", () => {
+describe("c-d3-sankey-soql", () => {
   let element;
   let mockD3;
 
@@ -209,8 +209,8 @@ describe("c-d3-sankey", () => {
 
   // Helper to create element
   async function createChart(props = {}) {
-    element = createElement("c-d3-sankey", {
-      is: D3Sankey
+    element = createElement("c-d3-sankey-soql", {
+      is: D3SankeySoql
     });
 
     Object.assign(element, {
@@ -236,8 +236,8 @@ describe("c-d3-sankey", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-sankey", {
-        is: D3Sankey
+      element = createElement("c-d3-sankey-soql", {
+        is: D3SankeySoql
       });
       element.sourceField = "Source";
       element.targetField = "Target";
