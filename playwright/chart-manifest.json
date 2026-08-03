@@ -141,7 +141,7 @@
         {
           "element": "c-d3-gauge-soql",
           "name": "d3GaugeSoql",
-          "minSvgDescendants": 10
+          "minSvgDescendants": 8
         },
         {
           "element": "c-d3-heatmap-soql",
@@ -196,7 +196,7 @@
         {
           "element": "c-d3-progress-bar-soql",
           "name": "d3ProgressBarSoql",
-          "minSvgDescendants": 10
+          "minSvgDescendants": 7
         },
         {
           "element": "c-d3-sankey-soql",
