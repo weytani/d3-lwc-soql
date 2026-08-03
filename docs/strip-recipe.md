@@ -45,6 +45,17 @@ name strings/ABOUTME); `<masterLabel>` gains ` (SOQL)`; tests: `c/d3BarChart` �
 chart-naming describe/it strings updated. Shared-module imports (`c/dataService`
 etc.) are NOT renamed — they stay canonical. Bundle-local self-referential strings (console.error prefixes, ABOUTME lines) carry the old name — update them or the completeness grep never zeroes.
 
+**Staging-sanity step (MANDATORY before §6 — pilot finding #2).** `git mv` on a
+file that carries unstaged §2/§3 edits stages the OLD committed blob at the new
+path while the working tree holds your edit — `git status` shows it only as a
+second-column `M` on the `RM` line, easy to miss. After ALL §4 renames and edits:
+run `git add -A` from the repo root, then confirm `git diff` (unstaged) is EMPTY
+before committing. A non-empty unstaged diff here means staged content is stale.
+
+Note: the `${f/old/new}` bash replace is plain substring substitution, not
+word-anchored — safe for these per-bundle loops because you `cd` into the one
+bundle first; never run it from a broader directory.
+
 ## 5. Gates (all recorded in your report)
 
 - `grep -rniE 'graphql|fetchmode|gqlquery|gqlvariables' force-app/main/default/lwc/<newName>/` → 0.
