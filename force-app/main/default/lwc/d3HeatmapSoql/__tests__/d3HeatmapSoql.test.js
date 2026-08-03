@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3Heatmap Lightning Web Component.
+// ABOUTME: Unit tests for the d3HeatmapSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, cell grid rendering, sequential color ramp, contrast text, tooltips, and error recovery.
 
 import { createElement } from "lwc";
-import D3Heatmap from "c/d3Heatmap";
+import D3HeatmapSoql from "c/d3HeatmapSoql";
 import { loadD3 } from "c/d3Lib";
 import { getSequentialRamp } from "c/themeService";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
@@ -155,7 +155,7 @@ const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 // TESTS
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-heatmap", () => {
+describe("c-d3-heatmap-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -202,8 +202,8 @@ describe("c-d3-heatmap", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-heatmap", {
-      is: D3Heatmap
+    element = createElement("c-d3-heatmap-soql", {
+      is: D3HeatmapSoql
     });
 
     Object.assign(element, {
@@ -235,7 +235,7 @@ describe("c-d3-heatmap", () => {
     });
 
     it("shows loading spinner initially", async () => {
-      element = createElement("c-d3-heatmap", { is: D3Heatmap });
+      element = createElement("c-d3-heatmap-soql", { is: D3HeatmapSoql });
       element.xField = "Quarter";
       element.yField = "Product";
       element.recordCollection = HEATMAP_RECORDS;
@@ -520,7 +520,7 @@ describe("c-d3-heatmap", () => {
         Amount: Math.random() * 1000
       }));
 
-      element = createElement("c-d3-heatmap", { is: D3Heatmap });
+      element = createElement("c-d3-heatmap-soql", { is: D3HeatmapSoql });
       Object.assign(element, {
         xField: "Quarter",
         yField: "Product",
