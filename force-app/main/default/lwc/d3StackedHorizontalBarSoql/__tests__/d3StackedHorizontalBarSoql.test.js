@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3StackedHorizontalBar Lightning Web Component.
+// ABOUTME: Unit tests for the d3StackedHorizontalBarSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, stacked/normalized modes, legend rendering, click events, and error recovery.
 
 import { createElement } from "lwc";
-import D3StackedHorizontalBar from "c/d3StackedHorizontalBar";
+import D3StackedHorizontalBarSoql from "c/d3StackedHorizontalBarSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -130,7 +130,7 @@ const SERVER_MULTI_GROUP_RESULT = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-stacked-horizontal-bar", () => {
+describe("c-d3-stacked-horizontal-bar-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -177,8 +177,8 @@ describe("c-d3-stacked-horizontal-bar", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-stacked-horizontal-bar", {
-      is: D3StackedHorizontalBar
+    element = createElement("c-d3-stacked-horizontal-bar-soql", {
+      is: D3StackedHorizontalBarSoql
     });
 
     Object.assign(element, {
@@ -204,8 +204,8 @@ describe("c-d3-stacked-horizontal-bar", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-stacked-horizontal-bar", {
-        is: D3StackedHorizontalBar
+      element = createElement("c-d3-stacked-horizontal-bar-soql", {
+        is: D3StackedHorizontalBarSoql
       });
       element.groupByField = "StageName";
       element.seriesField = "Type";

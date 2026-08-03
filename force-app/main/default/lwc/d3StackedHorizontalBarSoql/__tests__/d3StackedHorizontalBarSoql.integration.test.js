@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3StackedHorizontalBar verifying real service pipelines (dataService, themeService, chartUtils).
+// ABOUTME: Integration tests for d3StackedHorizontalBarSoql verifying real service pipelines (dataService, themeService, chartUtils).
 // ABOUTME: Only D3, Apex, and NavigationMixin are mocked; aggregation and color logic run for real.
 
 import { createElement } from "lwc";
-import D3StackedHorizontalBar from "c/d3StackedHorizontalBar";
+import D3StackedHorizontalBarSoql from "c/d3StackedHorizontalBarSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -97,7 +97,7 @@ const SERIES_DATA = [
 
 const flushPromises = () => new Promise(process.nextTick);
 
-describe("c-d3-stacked-horizontal-bar integration", () => {
+describe("c-d3-stacked-horizontal-bar-soql integration", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -136,8 +136,8 @@ describe("c-d3-stacked-horizontal-bar integration", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-stacked-horizontal-bar", {
-      is: D3StackedHorizontalBar
+    element = createElement("c-d3-stacked-horizontal-bar-soql", {
+      is: D3StackedHorizontalBarSoql
     });
 
     Object.assign(element, {

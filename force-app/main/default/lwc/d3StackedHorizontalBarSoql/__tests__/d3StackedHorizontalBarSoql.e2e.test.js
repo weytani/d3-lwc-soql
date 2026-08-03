@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the d3StackedHorizontalBar Lightning Web Component.
+// ABOUTME: End-to-end lifecycle tests for the d3StackedHorizontalBarSoql Lightning Web Component.
 // ABOUTME: Verifies full pipeline: D3 load, multi-group aggregation, stacked horizontal bar rendering, and cleanup.
 
 import { createElement } from "lwc";
-import D3StackedHorizontalBar from "c/d3StackedHorizontalBar";
+import D3StackedHorizontalBarSoql from "c/d3StackedHorizontalBarSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -116,8 +116,8 @@ function flushPromises() {
 let consoleErrorSpy;
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-stacked-horizontal-bar", {
-    is: D3StackedHorizontalBar
+  const element = createElement("c-d3-stacked-horizontal-bar-soql", {
+    is: D3StackedHorizontalBarSoql
   });
 
   Object.assign(element, {
@@ -135,7 +135,7 @@ async function createChart(props = {}) {
   return element;
 }
 
-describe("c-d3-stacked-horizontal-bar e2e", () => {
+describe("c-d3-stacked-horizontal-bar-soql e2e", () => {
   let mockD3;
 
   beforeEach(() => {
