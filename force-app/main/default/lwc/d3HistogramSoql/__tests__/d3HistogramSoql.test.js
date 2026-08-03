@@ -1,7 +1,7 @@
-// ABOUTME: Unit tests for d3Histogram Lightning Web Component.
+// ABOUTME: Unit tests for d3HistogramSoql Lightning Web Component.
 // ABOUTME: Covers initialization, data handling, statistics, binning, and layout retry.
 import { createElement } from "lwc";
-import D3Histogram from "c/d3Histogram";
+import D3HistogramSoql from "c/d3HistogramSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getStatistics from "@salesforce/apex/D3ChartController.getStatistics";
@@ -144,7 +144,7 @@ const DATA_WITH_NEGATIVES = [
   { Id: "004", Amount: 75000 }
 ];
 
-describe("c-d3-histogram", () => {
+describe("c-d3-histogram-soql", () => {
   let element;
   let mockD3;
 
@@ -189,8 +189,8 @@ describe("c-d3-histogram", () => {
 
   // Helper to create element
   async function createChart(props = {}) {
-    element = createElement("c-d3-histogram", {
-      is: D3Histogram
+    element = createElement("c-d3-histogram-soql", {
+      is: D3HistogramSoql
     });
 
     Object.assign(element, {
@@ -214,8 +214,8 @@ describe("c-d3-histogram", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-histogram", {
-        is: D3Histogram
+      element = createElement("c-d3-histogram-soql", {
+        is: D3HistogramSoql
       });
       element.valueField = "Amount";
       element.recordCollection = SAMPLE_DATA;
