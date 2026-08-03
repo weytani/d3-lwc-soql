@@ -2,7 +2,7 @@
 // ABOUTME: Verifies full render pipeline, 100-icon allocation, multi-instance isolation, and error recovery using real services with mocked D3.
 
 import { createElement } from "lwc";
-import D3IconArray from "c/d3IconArray";
+import D3IconArraySoql from "c/d3IconArraySoql";
 import { loadD3 } from "c/d3Lib";
 
 // ═══════════════════════════════════════════════════════════════
@@ -108,8 +108,8 @@ const SAMPLE_DATA = [
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-icon-array", {
-    is: D3IconArray
+  const element = createElement("c-d3-icon-array-soql", {
+    is: D3IconArraySoql
   });
 
   Object.assign(element, {
@@ -130,7 +130,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-icon-array e2e", () => {
+describe("c-d3-icon-array-soql e2e", () => {
   let consoleErrorSpy;
   let consoleWarnSpy;
 

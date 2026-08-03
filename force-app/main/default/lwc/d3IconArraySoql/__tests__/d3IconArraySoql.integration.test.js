@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3IconArray verifying real service interactions.
+// ABOUTME: Integration tests for d3IconArraySoql verifying real service interactions.
 // ABOUTME: Tests real dataService aggregation, themeService colors, and chartUtils contrast against mock D3 path rendering.
 
 import { createElement } from "lwc";
-import D3IconArray from "c/d3IconArray";
+import D3IconArraySoql from "c/d3IconArraySoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -98,8 +98,8 @@ const SAMPLE_DATA = [
 const flushPromises = () => new Promise(process.nextTick);
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-icon-array", {
-    is: D3IconArray
+  const element = createElement("c-d3-icon-array-soql", {
+    is: D3IconArraySoql
   });
 
   Object.assign(element, {
@@ -123,7 +123,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-icon-array integration", () => {
+describe("c-d3-icon-array-soql integration", () => {
   let mockD3;
   let consoleErrorSpy;
   let consoleWarnSpy;

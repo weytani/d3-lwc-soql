@@ -2,7 +2,7 @@
 // ABOUTME: Covers initialization, data sources, aggregation, themes, config, icon allocation, events, tooltips, and responsive behavior.
 
 import { createElement } from "lwc";
-import D3IconArray from "c/d3IconArray";
+import D3IconArraySoql from "c/d3IconArraySoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -123,7 +123,7 @@ const SAMPLE_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-icon-array", () => {
+describe("c-d3-icon-array-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -169,8 +169,8 @@ describe("c-d3-icon-array", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-icon-array", {
-      is: D3IconArray
+    element = createElement("c-d3-icon-array-soql", {
+      is: D3IconArraySoql
     });
 
     Object.assign(element, {
@@ -192,8 +192,8 @@ describe("c-d3-icon-array", () => {
 
   describe("initialization", () => {
     it("shows loading spinner initially", () => {
-      element = createElement("c-d3-icon-array", {
-        is: D3IconArray
+      element = createElement("c-d3-icon-array-soql", {
+        is: D3IconArraySoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
