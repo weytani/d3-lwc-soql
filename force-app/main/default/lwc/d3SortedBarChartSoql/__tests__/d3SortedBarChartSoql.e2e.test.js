@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the d3SortedBarChart Lightning Web Component.
+// ABOUTME: End-to-end lifecycle tests for the d3SortedBarChartSoql Lightning Web Component.
 // ABOUTME: Verifies full pipeline: D3 load, data aggregation, sorted bar rendering, resort-without-refetch, and cleanup.
 
 import { createElement } from "lwc";
-import D3SortedBarChart from "c/d3SortedBarChart";
+import D3SortedBarChartSoql from "c/d3SortedBarChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -108,8 +108,8 @@ function flushPromises() {
 let consoleErrorSpy;
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-sorted-bar-chart", {
-    is: D3SortedBarChart
+  const element = createElement("c-d3-sorted-bar-chart-soql", {
+    is: D3SortedBarChartSoql
   });
 
   Object.assign(element, {
@@ -126,7 +126,7 @@ async function createChart(props = {}) {
   return element;
 }
 
-describe("c-d3-sorted-bar-chart e2e", () => {
+describe("c-d3-sorted-bar-chart-soql e2e", () => {
   let mockD3;
 
   beforeEach(() => {

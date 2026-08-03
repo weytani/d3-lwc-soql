@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3SortedBarChart verifying real service pipelines (dataService, themeService) and sort behavior.
+// ABOUTME: Integration tests for d3SortedBarChartSoql verifying real service pipelines (dataService, themeService) and sort behavior.
 // ABOUTME: Only D3, Apex, and NavigationMixin are mocked; aggregation, color, and sort logic run for real.
 
 import { createElement } from "lwc";
-import D3SortedBarChart from "c/d3SortedBarChart";
+import D3SortedBarChartSoql from "c/d3SortedBarChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -89,7 +89,7 @@ const SAMPLE_DATA = [
 
 const flushPromises = () => new Promise(process.nextTick);
 
-describe("c-d3-sorted-bar-chart integration", () => {
+describe("c-d3-sorted-bar-chart-soql integration", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -128,8 +128,8 @@ describe("c-d3-sorted-bar-chart integration", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-sorted-bar-chart", {
-      is: D3SortedBarChart
+    element = createElement("c-d3-sorted-bar-chart-soql", {
+      is: D3SortedBarChartSoql
     });
 
     Object.assign(element, {

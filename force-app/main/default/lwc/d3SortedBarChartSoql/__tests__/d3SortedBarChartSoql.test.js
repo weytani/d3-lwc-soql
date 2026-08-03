@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3SortedBarChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3SortedBarChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, aggregation, sorting, legend, events, tooltip, resize, and error recovery.
 
 import { createElement } from "lwc";
-import D3SortedBarChart from "c/d3SortedBarChart";
+import D3SortedBarChartSoql from "c/d3SortedBarChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -97,7 +97,7 @@ const SINGLE_RECORD = [{ StageName: "Prospecting", Amount: 100 }];
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-sorted-bar-chart", () => {
+describe("c-d3-sorted-bar-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -143,8 +143,8 @@ describe("c-d3-sorted-bar-chart", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-sorted-bar-chart", {
-      is: D3SortedBarChart
+    element = createElement("c-d3-sorted-bar-chart-soql", {
+      is: D3SortedBarChartSoql
     });
 
     Object.assign(element, {
@@ -169,8 +169,8 @@ describe("c-d3-sorted-bar-chart", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-sorted-bar-chart", {
-        is: D3SortedBarChart
+      element = createElement("c-d3-sorted-bar-chart-soql", {
+        is: D3SortedBarChartSoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
@@ -289,8 +289,8 @@ describe("c-d3-sorted-bar-chart", () => {
       }));
 
       const toastHandler = jest.fn();
-      element = createElement("c-d3-sorted-bar-chart", {
-        is: D3SortedBarChart
+      element = createElement("c-d3-sorted-bar-chart-soql", {
+        is: D3SortedBarChartSoql
       });
       element.addEventListener("lightning__showtoast", toastHandler);
       Object.assign(element, {
@@ -410,8 +410,8 @@ describe("c-d3-sorted-bar-chart", () => {
     });
 
     it("does not attempt to re-sort before the chart has rendered", async () => {
-      element = createElement("c-d3-sorted-bar-chart", {
-        is: D3SortedBarChart
+      element = createElement("c-d3-sorted-bar-chart-soql", {
+        is: D3SortedBarChartSoql
       });
       // Setting sortBy before the element is even attached must not throw.
       element.sortBy = "label";
