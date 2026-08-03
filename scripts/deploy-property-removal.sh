@@ -27,11 +27,10 @@
 #
 # Usage: ./scripts/deploy-property-removal.sh <org-alias> <flexipage-source-file> <bundle-dir> [<bundle-dir> ...]
 # Example:
-#   # (flexipage already hand-edited to detach the Gantt instance; final state is committed at HEAD)
+#   # (flexipage already hand-edited to detach the target instance; final state is committed at HEAD)
 #   ./scripts/deploy-property-removal.sh AGENT \
-#     force-app/main/default/flexipages/d3_lwc_phase3.flexipage-meta.xml \
-#     force-app/main/default/lwc/graphqlService \
-#     force-app/main/default/lwc/d3GanttChart
+#     force-app/main/default/flexipages/<flexipage>.flexipage-meta.xml \
+#     force-app/main/default/lwc/<bundle-dir>
 
 set -euo pipefail
 
