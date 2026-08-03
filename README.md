@@ -49,63 +49,63 @@ _Gauge, Bar, Donut, Line, Scatter, Histogram, Treemap, Sankey, Force Graph, and 
 
 ### Phase 1
 
-| Component           | Description          | Key Features                                   |
-| ------------------- | -------------------- | ---------------------------------------------- |
-| `c-d3-gauge`        | Single KPI gauge     | Zones, thresholds, color coding                |
-| `c-d3-bar-chart`    | Aggregated bar chart | Vertical bars, drill-down, grid                |
-| `c-d3-donut-chart`  | Part-to-whole        | Animated slices, center total, legend          |
-| `c-d3-line-chart`   | Time series          | Multi-series, date parsing, curve types        |
-| `c-d3-scatter-plot` | Correlation          | Trend line, Pearson coefficient, point sizing  |
-| `c-d3-histogram`    | Distribution         | Auto-binning, normal curve overlay, statistics |
-| `c-d3-treemap`      | Hierarchical         | Nested rectangles, zoom/drill, breadcrumbs     |
-| `c-d3-sankey`       | Flow/process         | Nodes + links, gradient colors, flow values    |
-| `c-d3-force-graph`  | Network graph        | Force simulation, drag, zoom/pan, node sizing  |
-| `c-d3-choropleth`   | Geographic map       | US states, world, custom GeoJSON, color scales |
+| Component                | Description          | Key Features                                   |
+| ------------------------ | -------------------- | ---------------------------------------------- |
+| `c-d3-gauge-soql`        | Single KPI gauge     | Zones, thresholds, color coding                |
+| `c-d3-bar-chart-soql`    | Aggregated bar chart | Vertical bars, drill-down, grid                |
+| `c-d3-donut-chart-soql`  | Part-to-whole        | Animated slices, center total, legend          |
+| `c-d3-line-chart-soql`   | Time series          | Multi-series, date parsing, curve types        |
+| `c-d3-scatter-plot-soql` | Correlation          | Trend line, Pearson coefficient, point sizing  |
+| `c-d3-histogram-soql`    | Distribution         | Auto-binning, normal curve overlay, statistics |
+| `c-d3-treemap-soql`      | Hierarchical         | Nested rectangles, zoom/drill, breadcrumbs     |
+| `c-d3-sankey-soql`       | Flow/process         | Nodes + links, gradient colors, flow values    |
+| `c-d3-force-graph-soql`  | Network graph        | Force simulation, drag, zoom/pan, node sizing  |
+| `c-d3-choropleth-soql`   | Geographic map       | US states, world, custom GeoJSON, color scales |
 
 ### Phase 2
 
-| Component                | Description        | Key Features                                          |
-| ------------------------ | ------------------ | ----------------------------------------------------- |
-| `c-d3-area-chart`        | Filled time series | Stacked areas, gradients, multi-series                |
-| `c-d3-stacked-bar-chart` | Multi-series bars  | Grouped or stacked, series comparison                 |
-| `c-d3-funnel-chart`      | Conversion funnel  | Stage progression, drop-off rates                     |
-| `c-d3-radar-chart`       | Multi-axis         | Polygon overlay, category comparison                  |
-| `c-d3-heatmap`           | 2D categorical     | Color intensity grid, sequential ramps                |
-| `c-d3-box-plot`          | Distribution stats | Quartiles, whiskers, outliers                         |
-| `c-d3-waterfall-chart`   | Bridge/variance    | Running totals, positive/negative coloring            |
-| `c-d3-bullet-chart`      | KPI vs target      | Actual vs target, qualitative ranges                  |
-| `c-d3-calendar-heatmap`  | Daily data grid    | Year view, day-level color intensity                  |
-| `c-d3-sparkline-grid`    | Small multiples    | Inline mini-charts, entity comparison, monthly rollup |
+| Component                     | Description        | Key Features                                          |
+| ----------------------------- | ------------------ | ----------------------------------------------------- |
+| `c-d3-area-chart-soql`        | Filled time series | Stacked areas, gradients, multi-series                |
+| `c-d3-stacked-bar-chart-soql` | Multi-series bars  | Grouped or stacked, series comparison                 |
+| `c-d3-funnel-chart-soql`      | Conversion funnel  | Stage progression, drop-off rates                     |
+| `c-d3-radar-chart-soql`       | Multi-axis         | Polygon overlay, category comparison                  |
+| `c-d3-heatmap-soql`           | 2D categorical     | Color intensity grid, sequential ramps                |
+| `c-d3-box-plot-soql`          | Distribution stats | Quartiles, whiskers, outliers                         |
+| `c-d3-waterfall-chart-soql`   | Bridge/variance    | Running totals, positive/negative coloring            |
+| `c-d3-bullet-chart-soql`      | KPI vs target      | Actual vs target, qualitative ranges                  |
+| `c-d3-calendar-heatmap-soql`  | Daily data grid    | Year view, day-level color intensity                  |
+| `c-d3-sparkline-grid-soql`    | Small multiples    | Inline mini-charts, entity comparison, monthly rollup |
 
 ### Phase 3
 
-| Component                   | Description          | Key Features                                         |
-| --------------------------- | -------------------- | ---------------------------------------------------- |
-| `c-d3-pie-chart`            | Part-to-whole        | Full-circle slices, legend, percentage labels        |
-| `c-d3-horizontal-bar-chart` | Ranked categories    | Y-axis bands, long-label support, drill-down         |
-| `c-d3-lollipop-chart`       | Ranked metrics       | Stem + circle, low ink, leaderboard style            |
-| `c-d3-progress-bar`         | Single KPI vs target | Linear gauge, target marker, percentage fill         |
-| `c-d3-diverging-bar-chart`  | Positive/negative    | Centered axis, semantic up/down coloring             |
-| `c-d3-waffle-chart`         | Percentage grid      | 10×10 cells, contrast-aware labels, goal progress    |
-| `c-d3-sunburst-chart`       | Radial hierarchy     | Concentric rings, two-level grouping, part-to-whole  |
-| `c-d3-bubble-chart`         | Three-variable       | X/Y position + area-scaled size, category color      |
-| `c-d3-chord-diagram`        | Relationship matrix  | Circular arcs, ribbons, bidirectional flow           |
-| `c-d3-gantt-chart`          | Project timeline     | Time axis, date-range bars, today marker, drill-down |
+| Component                        | Description          | Key Features                                         |
+| -------------------------------- | -------------------- | ---------------------------------------------------- |
+| `c-d3-pie-chart-soql`            | Part-to-whole        | Full-circle slices, legend, percentage labels        |
+| `c-d3-horizontal-bar-chart-soql` | Ranked categories    | Y-axis bands, long-label support, drill-down         |
+| `c-d3-lollipop-chart-soql`       | Ranked metrics       | Stem + circle, low ink, leaderboard style            |
+| `c-d3-progress-bar-soql`         | Single KPI vs target | Linear gauge, target marker, percentage fill         |
+| `c-d3-diverging-bar-chart-soql`  | Positive/negative    | Centered axis, semantic up/down coloring             |
+| `c-d3-waffle-chart-soql`         | Percentage grid      | 10×10 cells, contrast-aware labels, goal progress    |
+| `c-d3-sunburst-chart-soql`       | Radial hierarchy     | Concentric rings, two-level grouping, part-to-whole  |
+| `c-d3-bubble-chart-soql`         | Three-variable       | X/Y position + area-scaled size, category color      |
+| `c-d3-chord-diagram-soql`        | Relationship matrix  | Circular arcs, ribbons, bidirectional flow           |
+| `c-d3-gantt-chart-soql`          | Project timeline     | Time axis, date-range bars, today marker, drill-down |
 
 ### Phase 4
 
-| Component                     | Description             | Key Features                                               |
-| ----------------------------- | ----------------------- | ---------------------------------------------------------- |
-| `c-d3-dot-plot`               | Cleveland dot plot      | One dot per category, horizontal value axis, drill-down    |
-| `c-d3-sorted-bar-chart`       | Re-sortable bars        | Vertical bars, sort by label or value, drill-down          |
-| `c-d3-step-chart`             | Stepped time series     | Discrete state changes, multi-series, drill-down           |
-| `c-d3-slope-chart`            | Before/after comparison | Two ranked axes, connecting slope lines, drill-down        |
-| `c-d3-stacked-horizontal-bar` | Horizontal stacked bars | Stacked or 100%-normalized, series legend, drill-down      |
-| `c-d3-icon-array`             | Pictogram / unit chart  | 100-glyph grid, proportional fill, contrast-aware labels   |
-| `c-d3-normalized-bar`         | 100% stacked bars       | Full-height bars, percentage composition, drill-down       |
-| `c-d3-variable-color-line`    | Threshold-colored line  | Single series, color switches at threshold, gradient stops |
-| `c-d3-band-chart`             | Range / confidence band | Filled lower/upper bound, optional center line, time axis  |
-| `c-d3-difference-chart`       | Plan vs actual          | Two series, green/red above-below shading, clip-path fill  |
+| Component                          | Description             | Key Features                                               |
+| ---------------------------------- | ----------------------- | ---------------------------------------------------------- |
+| `c-d3-dot-plot-soql`               | Cleveland dot plot      | One dot per category, horizontal value axis, drill-down    |
+| `c-d3-sorted-bar-chart-soql`       | Re-sortable bars        | Vertical bars, sort by label or value, drill-down          |
+| `c-d3-step-chart-soql`             | Stepped time series     | Discrete state changes, multi-series, drill-down           |
+| `c-d3-slope-chart-soql`            | Before/after comparison | Two ranked axes, connecting slope lines, drill-down        |
+| `c-d3-stacked-horizontal-bar-soql` | Horizontal stacked bars | Stacked or 100%-normalized, series legend, drill-down      |
+| `c-d3-icon-array-soql`             | Pictogram / unit chart  | 100-glyph grid, proportional fill, contrast-aware labels   |
+| `c-d3-normalized-bar-soql`         | 100% stacked bars       | Full-height bars, percentage composition, drill-down       |
+| `c-d3-variable-color-line-soql`    | Threshold-colored line  | Single series, color switches at threshold, gradient stops |
+| `c-d3-band-chart-soql`             | Range / confidence band | Filled lower/upper bound, optional center line, time axis  |
+| `c-d3-difference-chart-soql`       | Plan vs actual          | Two series, green/red above-below shading, clip-path fill  |
 
 ## 🚀 Quick Start
 
@@ -119,8 +119,8 @@ _Gauge, Bar, Donut, Line, Scatter, Histogram, Treemap, Sankey, Force Graph, and 
 
 ```bash
 # Clone the repository
-git clone https://github.com/weytani/d3-lwc.git
-cd d3-lwc
+git clone https://github.com/weytani/d3-lwc-soql.git
+cd d3-lwc-soql
 
 # Install dependencies
 npm install
@@ -168,7 +168,7 @@ was restored in this repo's v1.0.0 (see below).
 
 ```html
 <!-- Server-side: aggregates across all matching records via SOQL GROUP BY -->
-<c-d3-bar-chart
+<c-d3-bar-chart-soql
   object-api-name="Opportunity"
   group-by-field="StageName"
   value-field="Amount"
@@ -176,21 +176,21 @@ was restored in this repo's v1.0.0 (see below).
   filter-clause="IsClosed = false"
   height="300"
 >
-</c-d3-bar-chart>
+</c-d3-bar-chart-soql>
 ```
 
 ### D3 Bar Chart (Client-Side Fallback)
 
 ```html
 <!-- Client-side: uses recordCollection from Flow or parent component -->
-<c-d3-bar-chart
+<c-d3-bar-chart-soql
   record-collection="{records}"
   group-by-field="StageName"
   value-field="Amount"
   operation="Sum"
   height="300"
 >
-</c-d3-bar-chart>
+</c-d3-bar-chart-soql>
 ```
 
 ### D3 Gantt Chart (Apex/SOQL — restored in v1.0.0)
@@ -217,38 +217,38 @@ every other chart in this line: `recordCollection` → `D3ChartController.getDat
 ### D3 Line Chart
 
 ```html
-<c-d3-line-chart
+<c-d3-line-chart-soql
   soql-query="SELECT CloseDate, Amount FROM Opportunity"
   date-field="CloseDate"
   value-field="Amount"
   curve-type="monotone"
   show-points="true"
 >
-</c-d3-line-chart>
+</c-d3-line-chart-soql>
 ```
 
 ### D3 Scatter Plot
 
 ```html
-<c-d3-scatter-plot
+<c-d3-scatter-plot-soql
   record-collection="{records}"
   x-field="AnnualRevenue"
   y-field="NumberOfEmployees"
   show-trend-line="true"
 >
-</c-d3-scatter-plot>
+</c-d3-scatter-plot-soql>
 ```
 
 ### D3 Choropleth (US States)
 
 ```html
-<c-d3-choropleth
+<c-d3-choropleth-soql
   record-collection="{records}"
   region-field="BillingState"
   value-field="Amount"
   map-type="us-states"
 >
-</c-d3-choropleth>
+</c-d3-choropleth-soql>
 ```
 
 ![App Builder configuration panel](docs/d3-bar-chart-config.png)

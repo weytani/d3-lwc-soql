@@ -79,7 +79,7 @@ npm run prettier:verify                         # Check formatting
 export PATH="/opt/homebrew/opt/node@20/bin:$PATH"
 sf project deploy start -o AGENT --source-dir force-app/main/default/classes --source-dir force-app/main/default/staticresources
 sf project deploy start -o AGENT --source-dir force-app/main/default/lwc
-sf project deploy start -o AGENT --source-dir force-app/main/default/flexipages --source-dir force-app/main/default/tabs
+sf project deploy start -o AGENT --source-dir force-app/main/default/flexipages --source-dir force-app/main/default/tabs --source-dir force-app/main/default/permissionsets
 
 # Grant the showcase tabs (deploying CustomTab metadata does NOT grant Profile/
 # Permission Set visibility on its own — see gotcha below)
@@ -181,7 +181,7 @@ Every chart component follows this structure:
 ## Key Constraints
 
 - Node.js v20 required for Salesforce CLI compatibility (v25 has issues)
-- D3.js v7 loaded from the `d3` static resource (the file is named `d3`, with NO `.js` extension — a 285 KB full v7 build). The `d3Sankey` static resource is likewise extensionless. Any plan/command reference to `staticresources/d3.js` is wrong; the real file is `staticresources/d3`.
+- D3.js v7 loaded from the `d3` static resource (the file is named `d3`, with NO `.js` extension — a 285 KB full v7 build). Any plan/command reference to `staticresources/d3.js` is wrong; the real file is `staticresources/d3`. The `d3Sankey` static resource is different: it IS named with its extension, `staticresources/d3Sankey.js`.
 - Salesforce API version: 65.0
 
 ## Gantt chart: restored Apex/SOQL path (v1.0.0)
