@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >v1.0.0 D3 SOQL showcase, page 4 of 4 — Hierarchy, Flow &amp; KPI Charts (10 of the 40 pure-SOQL/Apex d3-lwc-soql charts)</description>
+    <flexiPage>d3_soql_showcase_4</flexiPage>
+    <label>D3 SOQL Showcase 4</label>
+    <motif>Custom68:Globe</motif>
+</CustomTab>

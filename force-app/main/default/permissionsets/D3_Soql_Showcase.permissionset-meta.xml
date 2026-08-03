@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description
+  >Grants tab visibility for the four d3_soql_showcase CustomTabs (40 *Soql charts, v1.0.0). CustomTabs alone grant no visibility -- this assignment is required. Verified by the repo's local Playwright live-sweep gate, not automated CI.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>D3 SOQL Showcase</label>
+    <tabSettings>
+        <tab>d3_soql_showcase_1</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>d3_soql_showcase_2</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>d3_soql_showcase_3</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+    <tabSettings>
+        <tab>d3_soql_showcase_4</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>
