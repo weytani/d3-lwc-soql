@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the D3 Pie Chart component.
+// ABOUTME: End-to-end lifecycle tests for the D3 Pie Chart (SOQL) component.
 // ABOUTME: Verifies full render pipeline, legend behavior, multi-instance isolation, and error recovery using real services with mocked D3.
 
 import { createElement } from "lwc";
-import D3PieChart from "c/d3PieChart";
+import D3PieChartSoql from "c/d3PieChartSoql";
 import { loadD3 } from "c/d3Lib";
 
 // ═══════════════════════════════════════════════════════════════
@@ -122,8 +122,8 @@ const SAMPLE_DATA = [
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-pie-chart", {
-    is: D3PieChart
+  const element = createElement("c-d3-pie-chart-soql", {
+    is: D3PieChartSoql
   });
 
   Object.assign(element, {
@@ -144,7 +144,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-pie-chart e2e", () => {
+describe("c-d3-pie-chart-soql e2e", () => {
   let consoleErrorSpy;
   let consoleWarnSpy;
 
@@ -219,7 +219,8 @@ describe("c-d3-pie-chart e2e", () => {
 
       // No console errors during the full lifecycle
       const realErrors = consoleErrorSpy.mock.calls.filter(
-        (call) => !String(call[0]).includes("D3PieChart initialization error")
+        (call) =>
+          !String(call[0]).includes("D3PieChartSoql initialization error")
       );
       expect(realErrors.length).toBe(0);
     });
@@ -295,7 +296,8 @@ describe("c-d3-pie-chart e2e", () => {
 
       // No console errors across both lifecycles
       const realErrors = consoleErrorSpy.mock.calls.filter(
-        (call) => !String(call[0]).includes("D3PieChart initialization error")
+        (call) =>
+          !String(call[0]).includes("D3PieChartSoql initialization error")
       );
       expect(realErrors.length).toBe(0);
     });

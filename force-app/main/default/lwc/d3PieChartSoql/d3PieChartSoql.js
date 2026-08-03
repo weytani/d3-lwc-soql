@@ -1,6 +1,6 @@
-// ABOUTME: D3 Pie chart Lightning Web Component with drill-down support.
+// ABOUTME: D3 Pie chart (SOQL) Lightning Web Component with drill-down support.
 // ABOUTME: Renders part-to-whole data as a full pie (no inner radius) using themes, legends, and tooltips.
-import { LightningElement, api, track, wire } from "lwc";
+import { LightningElement, api, track } from "lwc";
 import { loadD3 } from "c/d3Lib";
 import {
   prepareData,
@@ -20,15 +20,8 @@ import {
 import { NavigationMixin } from "lightning/navigation";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
-import { gql, graphql } from "lightning/graphql";
-import {
-  buildAggregateQuery,
-  normalizeAggregate,
-  buildRecordQuery,
-  normalizeRecords
-} from "c/graphqlService";
 
-export default class D3PieChart extends NavigationMixin(LightningElement) {
+export default class D3PieChartSoql extends NavigationMixin(LightningElement) {
   // ═══════════════════════════════════════════════════════════════
   // PUBLIC API PROPERTIES
   // ═══════════════════════════════════════════════════════════════
@@ -71,12 +64,6 @@ export default class D3PieChart extends NavigationMixin(LightningElement) {
 
   /** Optional WHERE clause fragment for server-side aggregation */
   @api filterClause = "";
-
-  /** Fetch-mode selector: "auto" (default, existing priority order), "apex", or "graphql". */
-  @api fetchMode = "auto";
-
-  /** Structured filter for the GraphQL path: { field, operator, value }. */
-  @api graphqlFilter;
 
   // ═══════════════════════════════════════════════════════════════
   // TRACKED STATE
@@ -154,97 +141,6 @@ export default class D3PieChart extends NavigationMixin(LightningElement) {
   }
 
   // ═══════════════════════════════════════════════════════════════
-  // GRAPHQL SELF-FETCH PATH (Approach A — additive)
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Reactive GraphQL query for the self-fetch path. Returns undefined (so the wire
-   * is skipped) unless fetchMode is "graphql" and all required config is present.
-   */
-  get gqlQuery() {
-    if (this.fetchMode !== "graphql") return undefined;
-    if (!this.objectApiName || !this.groupByField || !this.operation) {
-      return undefined;
-    }
-    // valueField is not required for Count.
-    if (this.operation !== OPERATIONS.COUNT && !this.valueField) {
-      return undefined;
-    }
-    let queryString;
-    try {
-      if (this.operation === OPERATIONS.COUNT) {
-        queryString = buildRecordQuery({
-          objectApiName: this.objectApiName,
-          fields: [this.groupByField],
-          filter: this.graphqlFilter,
-          first: this.recordLimit || 2000
-        });
-      } else {
-        queryString = buildAggregateQuery({
-          objectApiName: this.objectApiName,
-          groupByField: this.groupByField,
-          valueField: this.valueField,
-          operation: this.operation,
-          filter: this.graphqlFilter,
-          first: this.recordLimit || 2000
-        });
-      }
-    } catch {
-      // Unsupported operation/config: leave the wire un-provisioned; error surfaces below.
-      return undefined;
-    }
-    return gql`
-      ${queryString}
-    `;
-  }
-
-  @wire(graphql, { query: "$gqlQuery" })
-  wiredAggregate({ data, errors }) {
-    if (this.fetchMode !== "graphql") return;
-    if (errors) {
-      this.error = this._formatGqlErrors(errors);
-      this.isLoading = false;
-      return;
-    }
-    if (!data) return; // initial undefined emission
-    try {
-      let normalized;
-      if (this.operation === OPERATIONS.COUNT) {
-        const records = normalizeRecords(data, {
-          objectApiName: this.objectApiName,
-          labelField: this.groupByField
-        });
-        normalized = this._aggregateRawData(
-          records.map((r) => ({ [this.groupByField]: r.label }))
-        );
-      } else {
-        normalized = normalizeAggregate(data, {
-          objectApiName: this.objectApiName,
-          groupByField: this.groupByField,
-          valueField: this.valueField,
-          operation: this.operation
-        });
-      }
-      if (!normalized.length) {
-        this.error = "No data after aggregation";
-      } else {
-        this.chartData = normalized;
-        this.totalValue = normalized.reduce((sum, d) => sum + d.value, 0);
-        this.error = null;
-        this.chartRendered = false; // force renderedCallback to re-initialize the SVG
-      }
-    } catch (e) {
-      this.error = e.message;
-    }
-    this.isLoading = false;
-  }
-
-  _formatGqlErrors(errors) {
-    const list = Array.isArray(errors) ? errors : [errors];
-    return list.map((e) => e?.message || e).join("; ") || "GraphQL error";
-  }
-
-  // ═══════════════════════════════════════════════════════════════
   // LIFECYCLE HOOKS
   // ═══════════════════════════════════════════════════════════════
 
@@ -254,7 +150,7 @@ export default class D3PieChart extends NavigationMixin(LightningElement) {
       await this.loadData();
     } catch (e) {
       this.error = e.message || "Failed to initialize chart";
-      console.error("D3PieChart initialization error:", e);
+      console.error("D3PieChartSoql initialization error:", e);
     } finally {
       this.isLoading = false;
     }
@@ -290,11 +186,6 @@ export default class D3PieChart extends NavigationMixin(LightningElement) {
   // ═══════════════════════════════════════════════════════════════
 
   async loadData() {
-    // GraphQL path is handled reactively by the @wire(graphql) — nothing to do here.
-    if (this.fetchMode === "graphql") {
-      return;
-    }
-
     // Priority 1: Use recordCollection if provided (client-side aggregation)
     if (this.recordCollection && this.recordCollection.length > 0) {
       this.chartData = this._aggregateRawData([...this.recordCollection]);

@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3PieChart verifying real service interactions.
+// ABOUTME: Integration tests for d3PieChartSoql verifying real service interactions.
 // ABOUTME: Tests real dataService aggregation, themeService colors, and chartUtils formatting against mock D3 rendering.
 
 import { createElement } from "lwc";
-import D3PieChart from "c/d3PieChart";
+import D3PieChartSoql from "c/d3PieChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -112,8 +112,8 @@ const SAMPLE_DATA = [
 const flushPromises = () => new Promise(process.nextTick);
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-pie-chart", {
-    is: D3PieChart
+  const element = createElement("c-d3-pie-chart-soql", {
+    is: D3PieChartSoql
   });
 
   Object.assign(element, {
@@ -139,7 +139,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-pie-chart integration", () => {
+describe("c-d3-pie-chart-soql integration", () => {
   let mockD3;
   let consoleErrorSpy;
   let consoleWarnSpy;
