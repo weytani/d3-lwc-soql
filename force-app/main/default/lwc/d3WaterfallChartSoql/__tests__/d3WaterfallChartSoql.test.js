@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3WaterfallChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3WaterfallChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, waterfall-specific rendering, semantic colors, connectors, and subtotals.
 
 import { createElement } from "lwc";
-import D3WaterfallChart from "c/d3WaterfallChart";
+import D3WaterfallChartSoql from "c/d3WaterfallChartSoql";
 import { loadD3 } from "c/d3Lib";
 import { computeRunningTotal } from "c/dataService";
 import { SEMANTIC_COLORS } from "c/themeService";
@@ -156,7 +156,7 @@ const AGGREGATED_RESULT = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-waterfall-chart", () => {
+describe("c-d3-waterfall-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -202,8 +202,8 @@ describe("c-d3-waterfall-chart", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-waterfall-chart", {
-      is: D3WaterfallChart
+    element = createElement("c-d3-waterfall-chart-soql", {
+      is: D3WaterfallChartSoql
     });
 
     Object.assign(element, {
@@ -229,8 +229,8 @@ describe("c-d3-waterfall-chart", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-waterfall-chart", {
-        is: D3WaterfallChart
+      element = createElement("c-d3-waterfall-chart-soql", {
+        is: D3WaterfallChartSoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
@@ -462,8 +462,8 @@ describe("c-d3-waterfall-chart", () => {
       }));
 
       const toastHandler = jest.fn();
-      element = createElement("c-d3-waterfall-chart", {
-        is: D3WaterfallChart
+      element = createElement("c-d3-waterfall-chart-soql", {
+        is: D3WaterfallChartSoql
       });
       element.addEventListener("lightning__showtoast", toastHandler);
       Object.assign(element, {
@@ -1443,8 +1443,8 @@ describe("c-d3-waterfall-chart", () => {
     });
 
     it("showChart is false when loading", () => {
-      element = createElement("c-d3-waterfall-chart", {
-        is: D3WaterfallChart
+      element = createElement("c-d3-waterfall-chart-soql", {
+        is: D3WaterfallChartSoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
