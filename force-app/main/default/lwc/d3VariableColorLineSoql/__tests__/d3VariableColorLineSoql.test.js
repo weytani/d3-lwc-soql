@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3VariableColorLine Lightning Web Component.
+// ABOUTME: Unit tests for the d3VariableColorLineSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data sources, date parsing, threshold-gradient coloring, legend, a11y, and responsive behavior.
 
 import { createElement } from "lwc";
-import D3VariableColorLine from "c/d3VariableColorLine";
+import D3VariableColorLineSoql from "c/d3VariableColorLineSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -111,7 +111,7 @@ const EU_DATE_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-variable-color-line", () => {
+describe("c-d3-variable-color-line-soql", () => {
   let element;
   let consoleErrorSpy;
 
@@ -147,8 +147,8 @@ describe("c-d3-variable-color-line", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-variable-color-line", {
-      is: D3VariableColorLine
+    element = createElement("c-d3-variable-color-line-soql", {
+      is: D3VariableColorLineSoql
     });
 
     Object.assign(element, {
@@ -169,8 +169,8 @@ describe("c-d3-variable-color-line", () => {
 
   describe("initialization", () => {
     it("shows loading spinner initially", () => {
-      element = createElement("c-d3-variable-color-line", {
-        is: D3VariableColorLine
+      element = createElement("c-d3-variable-color-line-soql", {
+        is: D3VariableColorLineSoql
       });
       element.dateField = "CloseDate";
       element.valueField = "Amount";

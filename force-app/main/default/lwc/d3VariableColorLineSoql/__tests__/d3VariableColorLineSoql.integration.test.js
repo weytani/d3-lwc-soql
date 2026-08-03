@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3VariableColorLine verifying real service pipelines (dataService, themeService, chartUtils).
+// ABOUTME: Integration tests for d3VariableColorLineSoql verifying real service pipelines (dataService, themeService, chartUtils).
 // ABOUTME: Only D3, Apex, and NavigationMixin are mocked; time series processing and threshold-color logic run for real.
 
 import { createElement } from "lwc";
-import D3VariableColorLine from "c/d3VariableColorLine";
+import D3VariableColorLineSoql from "c/d3VariableColorLineSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -101,7 +101,7 @@ const SINGLE_SERIES_DATA = [
 
 const flushPromises = () => new Promise(process.nextTick);
 
-describe("c-d3-variable-color-line integration", () => {
+describe("c-d3-variable-color-line-soql integration", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -140,8 +140,8 @@ describe("c-d3-variable-color-line integration", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-variable-color-line", {
-      is: D3VariableColorLine
+    element = createElement("c-d3-variable-color-line-soql", {
+      is: D3VariableColorLineSoql
     });
 
     Object.assign(element, {
