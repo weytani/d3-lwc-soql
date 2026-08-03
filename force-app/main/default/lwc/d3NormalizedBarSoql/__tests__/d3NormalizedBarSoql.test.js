@@ -1,4 +1,4 @@
-// ABOUTME: Unit tests for the d3NormalizedBar Lightning Web Component.
+// ABOUTME: Unit tests for the d3NormalizedBarSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, the always-on 100%-normalized stack, legend, and error recovery.
 
 import { createElement } from "lwc";

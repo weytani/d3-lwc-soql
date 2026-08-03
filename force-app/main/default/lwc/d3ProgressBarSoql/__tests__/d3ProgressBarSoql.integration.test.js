@@ -117,7 +117,7 @@ global.ResizeObserver = class ResizeObserver {
 
 // ── TEST SUITE ──
 
-describe("d3ProgressBar integration tests", () => {
+describe("d3ProgressBarSoql integration tests", () => {
   let mockD3;
 
   beforeEach(() => {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- ABOUTME: Metadata configuration for d3ProgressBar Lightning Web Component. -->
+<!-- ABOUTME: Metadata configuration for d3ProgressBarSoql Lightning Web Component. -->
 <!-- ABOUTME: Defines exposed properties for App Builder: soqlQuery, valueField, height, theme, objectApiName, filterField, advancedConfig. -->
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>65.0</apiVersion>

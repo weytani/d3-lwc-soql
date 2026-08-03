@@ -1,4 +1,4 @@
-// ABOUTME: Integration tests for d3NormalizedBar verifying real service pipelines (dataService, themeService, chartUtils).
+// ABOUTME: Integration tests for d3NormalizedBarSoql verifying real service pipelines (dataService, themeService, chartUtils).
 // ABOUTME: Only D3, Apex, and NavigationMixin are mocked; aggregation and color logic run for real.
 
 import { createElement } from "lwc";

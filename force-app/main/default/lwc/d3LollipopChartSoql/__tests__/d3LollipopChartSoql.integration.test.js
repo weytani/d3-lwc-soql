@@ -1,4 +1,4 @@
-// ABOUTME: Integration tests for d3LollipopChart verifying real service pipelines (dataService, themeService, chartUtils).
+// ABOUTME: Integration tests for d3LollipopChartSoql verifying real service pipelines (dataService, themeService, chartUtils).
 // ABOUTME: Only D3, Apex, NavigationMixin, and ShowToastEvent are mocked; all utility services use real implementations.
 
 import { createElement } from "lwc";
@@ -171,7 +171,7 @@ describe("c-d3-lollipop-chart-soql integration", () => {
   });
 
   /**
-   * Helper to create a d3LollipopChart element with default and overridden properties.
+   * Helper to create a d3LollipopChartSoql element with default and overridden properties.
    * @param {Object} props - Property overrides
    * @returns {HTMLElement} - The created element
    */

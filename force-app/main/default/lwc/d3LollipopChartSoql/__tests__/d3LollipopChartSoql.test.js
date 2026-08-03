@@ -1,4 +1,4 @@
-// ABOUTME: Unit tests for the d3LollipopChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3LollipopChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, aggregation, config, events, tooltip, resize, error recovery, and stem+head rendering.
 
 import { createElement } from "lwc";

@@ -117,7 +117,7 @@ async function createProgressBar(props = {}) {
 
 // ── Test suites ──
 
-describe("d3ProgressBar e2e", () => {
+describe("d3ProgressBarSoql e2e", () => {
   let mockD3;
 
   beforeEach(() => {

@@ -1,4 +1,4 @@
-// ABOUTME: End-to-end lifecycle tests for the d3NormalizedBar Lightning Web Component.
+// ABOUTME: End-to-end lifecycle tests for the d3NormalizedBarSoql Lightning Web Component.
 // ABOUTME: Verifies full pipeline: D3 load, multi-group aggregation, always-normalized rendering, and cleanup.
 
 import { createElement } from "lwc";

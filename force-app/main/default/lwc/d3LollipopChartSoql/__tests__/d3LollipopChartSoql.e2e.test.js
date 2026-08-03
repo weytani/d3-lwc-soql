@@ -1,4 +1,4 @@
-// ABOUTME: End-to-end lifecycle tests for the d3LollipopChart Lightning Web Component.
+// ABOUTME: End-to-end lifecycle tests for the d3LollipopChartSoql Lightning Web Component.
 // ABOUTME: Verifies full pipeline: D3 load, data aggregation, stem+head rendering, cleanup, and multi-instance isolation.
 
 import { createElement } from "lwc";
