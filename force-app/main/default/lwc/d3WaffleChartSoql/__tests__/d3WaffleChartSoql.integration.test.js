@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3WaffleChart verifying real service interactions.
+// ABOUTME: Integration tests for d3WaffleChartSoql verifying real service interactions.
 // ABOUTME: Tests real dataService aggregation, themeService colors, and chartUtils contrast against mock D3 rect rendering.
 
 import { createElement } from "lwc";
-import D3WaffleChart from "c/d3WaffleChart";
+import D3WaffleChartSoql from "c/d3WaffleChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -88,8 +88,8 @@ const SAMPLE_DATA = [
 const flushPromises = () => new Promise(process.nextTick);
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-waffle-chart", {
-    is: D3WaffleChart
+  const element = createElement("c-d3-waffle-chart-soql", {
+    is: D3WaffleChartSoql
   });
 
   Object.assign(element, {
@@ -113,7 +113,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-waffle-chart integration", () => {
+describe("c-d3-waffle-chart-soql integration", () => {
   let mockD3;
   let consoleErrorSpy;
   let consoleWarnSpy;

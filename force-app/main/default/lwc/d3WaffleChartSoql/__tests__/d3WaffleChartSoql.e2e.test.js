@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the D3 Waffle Chart component.
+// ABOUTME: End-to-end lifecycle tests for the D3 Waffle Chart (SOQL) component.
 // ABOUTME: Verifies full render pipeline, 100-cell allocation, multi-instance isolation, and error recovery using real services with mocked D3.
 
 import { createElement } from "lwc";
-import D3WaffleChart from "c/d3WaffleChart";
+import D3WaffleChartSoql from "c/d3WaffleChartSoql";
 import { loadD3 } from "c/d3Lib";
 
 // ═══════════════════════════════════════════════════════════════
@@ -98,8 +98,8 @@ const SAMPLE_DATA = [
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-waffle-chart", {
-    is: D3WaffleChart
+  const element = createElement("c-d3-waffle-chart-soql", {
+    is: D3WaffleChartSoql
   });
 
   Object.assign(element, {
@@ -120,7 +120,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-waffle-chart e2e", () => {
+describe("c-d3-waffle-chart-soql e2e", () => {
   let consoleErrorSpy;
   let consoleWarnSpy;
 

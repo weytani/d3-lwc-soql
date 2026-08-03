@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the D3 waffle chart Lightning Web Component.
+// ABOUTME: Unit tests for the D3 waffle chart (SOQL) Lightning Web Component.
 // ABOUTME: Covers initialization, data sources, aggregation, themes, config, cell allocation, events, tooltips, and responsive behavior.
 
 import { createElement } from "lwc";
-import D3WaffleChart from "c/d3WaffleChart";
+import D3WaffleChartSoql from "c/d3WaffleChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -113,7 +113,7 @@ const SAMPLE_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-waffle-chart", () => {
+describe("c-d3-waffle-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -159,8 +159,8 @@ describe("c-d3-waffle-chart", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-waffle-chart", {
-      is: D3WaffleChart
+    element = createElement("c-d3-waffle-chart-soql", {
+      is: D3WaffleChartSoql
     });
 
     Object.assign(element, {
@@ -182,8 +182,8 @@ describe("c-d3-waffle-chart", () => {
 
   describe("initialization", () => {
     it("shows loading spinner initially", () => {
-      element = createElement("c-d3-waffle-chart", {
-        is: D3WaffleChart
+      element = createElement("c-d3-waffle-chart-soql", {
+        is: D3WaffleChartSoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
