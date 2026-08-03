@@ -1,5 +1,5 @@
 import { createElement } from "lwc";
-import D3LineChart from "c/d3LineChart";
+import D3LineChartSoql from "c/d3LineChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -114,7 +114,7 @@ const EU_DATE_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-line-chart", () => {
+describe("c-d3-line-chart-soql", () => {
   let element;
 
   beforeEach(() => {
@@ -146,8 +146,8 @@ describe("c-d3-line-chart", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-line-chart", {
-      is: D3LineChart
+    element = createElement("c-d3-line-chart-soql", {
+      is: D3LineChartSoql
     });
 
     Object.assign(element, {
@@ -168,8 +168,8 @@ describe("c-d3-line-chart", () => {
 
   describe("initialization", () => {
     it("shows loading spinner initially", () => {
-      element = createElement("c-d3-line-chart", {
-        is: D3LineChart
+      element = createElement("c-d3-line-chart-soql", {
+        is: D3LineChartSoql
       });
       element.dateField = "CloseDate";
       element.valueField = "Amount";
