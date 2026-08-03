@@ -2,7 +2,7 @@
 // ABOUTME: Verifies full pipeline: D3 load, data aggregation, stem+head rendering, cleanup, and multi-instance isolation.
 
 import { createElement } from "lwc";
-import D3LollipopChart from "c/d3LollipopChart";
+import D3LollipopChartSoql from "c/d3LollipopChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -135,8 +135,8 @@ function flushPromises() {
 let consoleErrorSpy;
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-lollipop-chart", {
-    is: D3LollipopChart
+  const element = createElement("c-d3-lollipop-chart-soql", {
+    is: D3LollipopChartSoql
   });
 
   Object.assign(element, {
@@ -157,7 +157,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-lollipop-chart e2e", () => {
+describe("c-d3-lollipop-chart-soql e2e", () => {
   let mockD3;
 
   beforeEach(() => {

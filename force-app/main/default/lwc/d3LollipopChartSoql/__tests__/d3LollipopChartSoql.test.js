@@ -2,7 +2,7 @@
 // ABOUTME: Tests initialization, data handling, aggregation, config, events, tooltip, resize, error recovery, and stem+head rendering.
 
 import { createElement } from "lwc";
-import D3LollipopChart from "c/d3LollipopChart";
+import D3LollipopChartSoql from "c/d3LollipopChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -115,7 +115,7 @@ const SPECIAL_CHAR_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-lollipop-chart", () => {
+describe("c-d3-lollipop-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -165,8 +165,8 @@ describe("c-d3-lollipop-chart", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-lollipop-chart", {
-      is: D3LollipopChart
+    element = createElement("c-d3-lollipop-chart-soql", {
+      is: D3LollipopChartSoql
     });
 
     Object.assign(element, {
@@ -192,8 +192,8 @@ describe("c-d3-lollipop-chart", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-lollipop-chart", {
-        is: D3LollipopChart
+      element = createElement("c-d3-lollipop-chart-soql", {
+        is: D3LollipopChartSoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
@@ -367,7 +367,9 @@ describe("c-d3-lollipop-chart", () => {
       }));
 
       const toastHandler = jest.fn();
-      element = createElement("c-d3-lollipop-chart", { is: D3LollipopChart });
+      element = createElement("c-d3-lollipop-chart-soql", {
+        is: D3LollipopChartSoql
+      });
       element.addEventListener("lightning__showtoast", toastHandler);
       Object.assign(element, {
         groupByField: "StageName",
@@ -1161,7 +1163,9 @@ describe("c-d3-lollipop-chart", () => {
     });
 
     it("showChart is false when loading", () => {
-      element = createElement("c-d3-lollipop-chart", { is: D3LollipopChart });
+      element = createElement("c-d3-lollipop-chart-soql", {
+        is: D3LollipopChartSoql
+      });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
       document.body.appendChild(element);

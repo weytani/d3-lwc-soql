@@ -2,7 +2,7 @@
 // ABOUTME: Only D3, Apex, NavigationMixin, and ShowToastEvent are mocked; all utility services use real implementations.
 
 import { createElement } from "lwc";
-import D3LollipopChart from "c/d3LollipopChart";
+import D3LollipopChartSoql from "c/d3LollipopChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 // ShowToastEvent is imported by the component; we mock it below
@@ -123,7 +123,7 @@ const flushPromises = () => new Promise(process.nextTick);
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-lollipop-chart integration", () => {
+describe("c-d3-lollipop-chart-soql integration", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -176,8 +176,8 @@ describe("c-d3-lollipop-chart integration", () => {
    * @returns {HTMLElement} - The created element
    */
   async function createChart(props = {}) {
-    element = createElement("c-d3-lollipop-chart", {
-      is: D3LollipopChart
+    element = createElement("c-d3-lollipop-chart-soql", {
+      is: D3LollipopChartSoql
     });
 
     Object.assign(element, {
@@ -430,8 +430,8 @@ describe("c-d3-lollipop-chart integration", () => {
         Amount: (i + 1) * 10
       }));
 
-      element = createElement("c-d3-lollipop-chart", {
-        is: D3LollipopChart
+      element = createElement("c-d3-lollipop-chart-soql", {
+        is: D3LollipopChartSoql
       });
 
       // Capture dispatched events via listener before appending to DOM
@@ -468,8 +468,8 @@ describe("c-d3-lollipop-chart integration", () => {
         Amount: (i + 1) * 5
       }));
 
-      element = createElement("c-d3-lollipop-chart", {
-        is: D3LollipopChart
+      element = createElement("c-d3-lollipop-chart-soql", {
+        is: D3LollipopChartSoql
       });
 
       const toastHandler = jest.fn();
