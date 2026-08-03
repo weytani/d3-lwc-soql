@@ -59,7 +59,7 @@ bundle first; never run it from a broader directory.
 ## 5. Gates (all recorded in your report)
 
 - `grep -rniE 'graphql|fetchmode|gqlquery|gqlvariables' force-app/main/default/lwc/<newName>/` → 0.
-- `grep -rn "<oldName>" force-app/main/default/lwc/<newName>/ | grep -v "<newName>"` → 0 (and old kebab tag likewise).
+- `grep -rhn "<oldName>" force-app/main/default/lwc/<newName>/ | grep -v "<newName>"` → 0 (and old kebab tag likewise). The `-h` flag is load-bearing (Wave-C finding): without it every output line carries the file PATH, which contains `<newName>`, so the `grep -v` filter silently deletes true positives and the gate false-passes.
 - `npx jest force-app/main/default/lwc/<newName>` green; `npx jest --silent` green.
 - `git status --short` shows only this bundle's renames/edits + the deleted test.
 
