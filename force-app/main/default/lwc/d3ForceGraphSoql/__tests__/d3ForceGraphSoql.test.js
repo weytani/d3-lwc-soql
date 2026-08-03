@@ -1,7 +1,7 @@
-// ABOUTME: Unit tests for the d3ForceGraph Lightning Web Component.
+// ABOUTME: Unit tests for the d3ForceGraphSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, graph building, config, events, responsive behavior, and layout retry.
 import { createElement } from "lwc";
-import D3ForceGraph from "c/d3ForceGraph";
+import D3ForceGraphSoql from "c/d3ForceGraphSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import { getColors } from "c/themeService";
@@ -232,7 +232,7 @@ const UNICODE_DATA = {
   links: [{ source: "jp", target: "cn" }]
 };
 
-describe("c-d3-force-graph", () => {
+describe("c-d3-force-graph-soql", () => {
   let element;
   let mockD3;
 
@@ -269,8 +269,8 @@ describe("c-d3-force-graph", () => {
 
   // Helper to create element with default props
   async function createChart(props = {}) {
-    element = createElement("c-d3-force-graph", {
-      is: D3ForceGraph
+    element = createElement("c-d3-force-graph-soql", {
+      is: D3ForceGraphSoql
     });
 
     Object.assign(element, {
@@ -295,8 +295,8 @@ describe("c-d3-force-graph", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-force-graph", {
-        is: D3ForceGraph
+      element = createElement("c-d3-force-graph-soql", {
+        is: D3ForceGraphSoql
       });
       element.sourceField = "SourceId";
       element.targetField = "TargetId";
