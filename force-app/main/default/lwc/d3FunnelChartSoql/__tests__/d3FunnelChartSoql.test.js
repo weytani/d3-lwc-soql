@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3FunnelChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3FunnelChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, aggregation, config, events, tooltip, resize, error recovery, and funnel-specific rendering.
 
 import { createElement } from "lwc";
-import D3FunnelChart from "c/d3FunnelChart";
+import D3FunnelChartSoql from "c/d3FunnelChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -116,7 +116,7 @@ const SPECIAL_CHAR_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-funnel-chart", () => {
+describe("c-d3-funnel-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -166,8 +166,8 @@ describe("c-d3-funnel-chart", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-funnel-chart", {
-      is: D3FunnelChart
+    element = createElement("c-d3-funnel-chart-soql", {
+      is: D3FunnelChartSoql
     });
 
     Object.assign(element, {
@@ -193,8 +193,8 @@ describe("c-d3-funnel-chart", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-funnel-chart", {
-        is: D3FunnelChart
+      element = createElement("c-d3-funnel-chart-soql", {
+        is: D3FunnelChartSoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
@@ -389,7 +389,9 @@ describe("c-d3-funnel-chart", () => {
       }));
 
       const toastHandler = jest.fn();
-      element = createElement("c-d3-funnel-chart", { is: D3FunnelChart });
+      element = createElement("c-d3-funnel-chart-soql", {
+        is: D3FunnelChartSoql
+      });
       element.addEventListener("lightning__showtoast", toastHandler);
       Object.assign(element, {
         groupByField: "StageName",
@@ -1116,7 +1118,9 @@ describe("c-d3-funnel-chart", () => {
     });
 
     it("showChart is false when loading", () => {
-      element = createElement("c-d3-funnel-chart", { is: D3FunnelChart });
+      element = createElement("c-d3-funnel-chart-soql", {
+        is: D3FunnelChartSoql
+      });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
       document.body.appendChild(element);

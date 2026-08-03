@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3FunnelChart verifying real service pipelines (dataService, themeService, chartUtils).
+// ABOUTME: Integration tests for d3FunnelChartSoql verifying real service pipelines (dataService, themeService, chartUtils).
 // ABOUTME: Only D3, Apex, NavigationMixin, and ShowToastEvent are mocked; all utility services use real implementations.
 
 import { createElement } from "lwc";
-import D3FunnelChart from "c/d3FunnelChart";
+import D3FunnelChartSoql from "c/d3FunnelChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -90,8 +90,8 @@ const SAMPLE_DATA = [
 const flushPromises = () => new Promise(process.nextTick);
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-funnel-chart", {
-    is: D3FunnelChart
+  const element = createElement("c-d3-funnel-chart-soql", {
+    is: D3FunnelChartSoql
   });
 
   Object.assign(element, {
@@ -115,7 +115,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-funnel-chart integration", () => {
+describe("c-d3-funnel-chart-soql integration", () => {
   let mockD3;
   let consoleErrorSpy;
   let consoleWarnSpy;
