@@ -1,0 +1,224 @@
+{
+  "pages": [
+    {
+      "tab": "d3_soql_showcase_1",
+      "charts": [
+        {
+          "element": "c-d3-area-chart-soql",
+          "name": "d3AreaChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-bar-chart-soql",
+          "name": "d3BarChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-diverging-bar-chart-soql",
+          "name": "d3DivergingBarChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-horizontal-bar-chart-soql",
+          "name": "d3HorizontalBarChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-line-chart-soql",
+          "name": "d3LineChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-lollipop-chart-soql",
+          "name": "d3LollipopChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-sorted-bar-chart-soql",
+          "name": "d3SortedBarChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-stacked-bar-chart-soql",
+          "name": "d3StackedBarChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-stacked-horizontal-bar-soql",
+          "name": "d3StackedHorizontalBarSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-waterfall-chart-soql",
+          "name": "d3WaterfallChartSoql",
+          "minSvgDescendants": 10
+        }
+      ]
+    },
+    {
+      "tab": "d3_soql_showcase_2",
+      "charts": [
+        {
+          "element": "c-d3-band-chart-soql",
+          "name": "d3BandChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-difference-chart-soql",
+          "name": "d3DifferenceChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-donut-chart-soql",
+          "name": "d3DonutChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-icon-array-soql",
+          "name": "d3IconArraySoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-normalized-bar-soql",
+          "name": "d3NormalizedBarSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-pie-chart-soql",
+          "name": "d3PieChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-slope-chart-soql",
+          "name": "d3SlopeChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-step-chart-soql",
+          "name": "d3StepChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-variable-color-line-soql",
+          "name": "d3VariableColorLineSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-waffle-chart-soql",
+          "name": "d3WaffleChartSoql",
+          "minSvgDescendants": 10
+        }
+      ]
+    },
+    {
+      "tab": "d3_soql_showcase_3",
+      "charts": [
+        {
+          "element": "c-d3-box-plot-soql",
+          "name": "d3BoxPlotSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-bubble-chart-soql",
+          "name": "d3BubbleChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-calendar-heatmap-soql",
+          "name": "d3CalendarHeatmapSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-dot-plot-soql",
+          "name": "d3DotPlotSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-funnel-chart-soql",
+          "name": "d3FunnelChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-gauge-soql",
+          "name": "d3GaugeSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-heatmap-soql",
+          "name": "d3HeatmapSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-histogram-soql",
+          "name": "d3HistogramSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-radar-chart-soql",
+          "name": "d3RadarChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-scatter-plot-soql",
+          "name": "d3ScatterPlotSoql",
+          "minSvgDescendants": 10
+        }
+      ]
+    },
+    {
+      "tab": "d3_soql_showcase_4",
+      "charts": [
+        {
+          "element": "c-d3-bullet-chart-soql",
+          "name": "d3BulletChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-chord-diagram-soql",
+          "name": "d3ChordDiagramSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-choropleth-soql",
+          "name": "d3ChoroplethSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-force-graph-soql",
+          "name": "d3ForceGraphSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-gantt-chart-soql",
+          "name": "d3GanttChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-progress-bar-soql",
+          "name": "d3ProgressBarSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-sankey-soql",
+          "name": "d3SankeySoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-sparkline-grid-soql",
+          "name": "d3SparklineGridSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-sunburst-chart-soql",
+          "name": "d3SunburstChartSoql",
+          "minSvgDescendants": 10
+        },
+        {
+          "element": "c-d3-treemap-soql",
+          "name": "d3TreemapSoql",
+          "minSvgDescendants": 10
+        }
+      ]
+    }
+  ]
+}
