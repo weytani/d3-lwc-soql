@@ -181,7 +181,8 @@
         {
           "element": "c-d3-choropleth-soql",
           "name": "d3ChoroplethSoql",
-          "minSvgDescendants": 10
+          "minSvgDescendants": 10,
+          "minDistinctFills": 3
         },
         {
           "element": "c-d3-force-graph-soql",

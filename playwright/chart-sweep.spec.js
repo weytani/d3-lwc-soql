@@ -39,6 +39,41 @@ for (const pageDef of manifest.pages) {
           svgCount,
           `${chart.name} rendered ${svgCount} svg nodes`
         ).toBeGreaterThanOrEqual(chart.minSvgDescendants);
+        if (chart.minDistinctFills) {
+          // Opt-in guard (manifest key `minDistinctFills`): proves a chart is shaded by
+          // real per-region data, not just structurally present with a flat default fill.
+          // Collects every svg path's fill (attribute, falling back to computed style),
+          // treats the MOST FREQUENT fill as the no-data/default color, and asserts the
+          // remaining distinct fills clear the configured floor.
+          const fills = await host
+            .locator("svg path")
+            .evaluateAll((paths) =>
+              paths.map(
+                (p) => p.getAttribute("fill") || getComputedStyle(p).fill
+              )
+            );
+          const nonEmptyFills = fills.filter((f) => f && f !== "none");
+          const fillCounts = new Map();
+          for (const f of nonEmptyFills) {
+            fillCounts.set(f, (fillCounts.get(f) || 0) + 1);
+          }
+          let defaultFill = null;
+          let defaultFillCount = -1;
+          for (const [f, count] of fillCounts) {
+            if (count > defaultFillCount) {
+              defaultFill = f;
+              defaultFillCount = count;
+            }
+          }
+          const distinctOtherFills = new Set(
+            nonEmptyFills.filter((f) => f !== defaultFill)
+          );
+          expect(
+            distinctOtherFills.size,
+            `${chart.name} has ${distinctOtherFills.size} distinct non-default fills ` +
+              `(default fill detected as ${defaultFill}, ${defaultFillCount}/${nonEmptyFills.length} paths)`
+          ).toBeGreaterThanOrEqual(chart.minDistinctFills);
+        }
         await page.waitForTimeout(1500); // let d3 transitions settle before pixels
         await expect(host).toHaveScreenshot(`${chart.name}-${pageDef.tab}.png`);
       }
