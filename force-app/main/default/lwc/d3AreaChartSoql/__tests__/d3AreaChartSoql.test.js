@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3AreaChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3AreaChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, date parsing, area modes, gradients, curves, legends, and error recovery.
 
 import { createElement } from "lwc";
-import D3AreaChart from "c/d3AreaChart";
+import D3AreaChartSoql from "c/d3AreaChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -178,7 +178,7 @@ const ZERO_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-area-chart", () => {
+describe("c-d3-area-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -223,8 +223,8 @@ describe("c-d3-area-chart", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-area-chart", {
-      is: D3AreaChart
+    element = createElement("c-d3-area-chart-soql", {
+      is: D3AreaChartSoql
     });
 
     Object.assign(element, {
@@ -249,8 +249,8 @@ describe("c-d3-area-chart", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-area-chart", {
-        is: D3AreaChart
+      element = createElement("c-d3-area-chart-soql", {
+        is: D3AreaChartSoql
       });
       element.dateField = "CloseDate";
       element.recordCollection = SAMPLE_DATA;
@@ -283,8 +283,8 @@ describe("c-d3-area-chart", () => {
     });
 
     it("has correct default property values", async () => {
-      element = createElement("c-d3-area-chart", {
-        is: D3AreaChart
+      element = createElement("c-d3-area-chart-soql", {
+        is: D3AreaChartSoql
       });
       expect(element.dateField).toBe("CloseDate");
       expect(element.valueField).toBe("Amount");
@@ -548,7 +548,7 @@ describe("c-d3-area-chart", () => {
         Amount: i * 10
       }));
 
-      element = createElement("c-d3-area-chart", { is: D3AreaChart });
+      element = createElement("c-d3-area-chart-soql", { is: D3AreaChartSoql });
       Object.assign(element, {
         dateField: "CloseDate",
         valueField: "Amount",
@@ -1357,7 +1357,7 @@ describe("c-d3-area-chart", () => {
     });
 
     it("showChart is false when loading", () => {
-      element = createElement("c-d3-area-chart", { is: D3AreaChart });
+      element = createElement("c-d3-area-chart-soql", { is: D3AreaChartSoql });
       element.dateField = "CloseDate";
       element.recordCollection = SAMPLE_DATA;
       document.body.appendChild(element);
