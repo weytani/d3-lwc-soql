@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3ScatterPlot Lightning Web Component.
+// ABOUTME: Unit tests for the d3ScatterPlotSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, config, correlation, trend line, events, resize, layout retry, and cleanup.
 
 import { createElement } from "lwc";
-import D3ScatterPlot from "c/d3ScatterPlot";
+import D3ScatterPlotSoql from "c/d3ScatterPlotSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getCorrelation from "@salesforce/apex/D3ChartController.getCorrelation";
@@ -140,7 +140,7 @@ const GROUPED_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-scatter-plot", () => {
+describe("c-d3-scatter-plot-soql", () => {
   let element;
 
   beforeEach(() => {
@@ -183,8 +183,8 @@ describe("c-d3-scatter-plot", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-scatter-plot", {
-      is: D3ScatterPlot
+    element = createElement("c-d3-scatter-plot-soql", {
+      is: D3ScatterPlotSoql
     });
 
     Object.assign(element, {
@@ -209,8 +209,8 @@ describe("c-d3-scatter-plot", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-scatter-plot", {
-        is: D3ScatterPlot
+      element = createElement("c-d3-scatter-plot-soql", {
+        is: D3ScatterPlotSoql
       });
       element.xAxisField = "Amount";
       element.yAxisField = "Probability";
@@ -1000,8 +1000,8 @@ describe("c-d3-scatter-plot", () => {
 
       const toastHandler = jest.fn();
 
-      element = createElement("c-d3-scatter-plot", {
-        is: D3ScatterPlot
+      element = createElement("c-d3-scatter-plot-soql", {
+        is: D3ScatterPlotSoql
       });
 
       element.addEventListener("lightning__showtoast", toastHandler);
@@ -1025,8 +1025,8 @@ describe("c-d3-scatter-plot", () => {
     it("does not sample when data is within SVG_ELEMENT_CAP", async () => {
       const toastHandler = jest.fn();
 
-      element = createElement("c-d3-scatter-plot", {
-        is: D3ScatterPlot
+      element = createElement("c-d3-scatter-plot-soql", {
+        is: D3ScatterPlotSoql
       });
 
       element.addEventListener("lightning__showtoast", toastHandler);
