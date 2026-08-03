@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3SparklineGrid Lightning Web Component.
+// ABOUTME: Unit tests for the d3SparklineGridSoql Lightning Web Component.
 // ABOUTME: Tests entity grouping, sparkline rendering, date bucketing, reference lines, spark types, and theme colors.
 
 import { createElement } from "lwc";
-import D3SparklineGrid from "c/d3SparklineGrid";
+import D3SparklineGridSoql from "c/d3SparklineGridSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -172,7 +172,7 @@ const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 // TESTS
 // ===============================================================
 
-describe("c-d3-sparkline-grid", () => {
+describe("c-d3-sparkline-grid-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -217,8 +217,8 @@ describe("c-d3-sparkline-grid", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-sparkline-grid", {
-      is: D3SparklineGrid
+    element = createElement("c-d3-sparkline-grid-soql", {
+      is: D3SparklineGridSoql
     });
 
     Object.assign(element, {
@@ -250,8 +250,8 @@ describe("c-d3-sparkline-grid", () => {
     });
 
     it("shows loading spinner initially", async () => {
-      element = createElement("c-d3-sparkline-grid", {
-        is: D3SparklineGrid
+      element = createElement("c-d3-sparkline-grid-soql", {
+        is: D3SparklineGridSoql
       });
       element.entityField = "Type";
       element.recordCollection = SPARKLINE_RECORDS;
@@ -322,8 +322,8 @@ describe("c-d3-sparkline-grid", () => {
     });
 
     it("has default empty entityField", async () => {
-      element = createElement("c-d3-sparkline-grid", {
-        is: D3SparklineGrid
+      element = createElement("c-d3-sparkline-grid-soql", {
+        is: D3SparklineGridSoql
       });
       expect(element.entityField).toBe("");
     });
@@ -493,8 +493,8 @@ describe("c-d3-sparkline-grid", () => {
       }));
 
       const toastHandler = jest.fn();
-      element = createElement("c-d3-sparkline-grid", {
-        is: D3SparklineGrid
+      element = createElement("c-d3-sparkline-grid-soql", {
+        is: D3SparklineGridSoql
       });
       element.addEventListener("lightning__showtoast", toastHandler);
       Object.assign(element, {
