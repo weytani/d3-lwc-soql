@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3Treemap Lightning Web Component.
+// ABOUTME: Unit tests for the d3TreemapSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, hierarchy building, config, events, responsive behavior, and layout retry.
 
 import { createElement } from "lwc";
-import D3Treemap from "c/d3Treemap";
+import D3TreemapSoql from "c/d3TreemapSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -241,7 +241,7 @@ const DATA_WITH_NULLS = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-treemap", () => {
+describe("c-d3-treemap-soql", () => {
   let element;
   let mockD3;
 
@@ -283,8 +283,8 @@ describe("c-d3-treemap", () => {
 
   // Helper to create element
   async function createChart(props = {}) {
-    element = createElement("c-d3-treemap", {
-      is: D3Treemap
+    element = createElement("c-d3-treemap-soql", {
+      is: D3TreemapSoql
     });
 
     Object.assign(element, {
@@ -309,8 +309,8 @@ describe("c-d3-treemap", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-treemap", {
-        is: D3Treemap
+      element = createElement("c-d3-treemap-soql", {
+        is: D3TreemapSoql
       });
       element.groupByField = "StageName";
       element.valueField = "Amount";
