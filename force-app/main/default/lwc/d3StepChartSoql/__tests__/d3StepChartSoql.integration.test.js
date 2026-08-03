@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3StepChart verifying real service pipelines (dataService, themeService, chartUtils).
+// ABOUTME: Integration tests for d3StepChartSoql verifying real service pipelines (dataService, themeService, chartUtils).
 // ABOUTME: Only D3, Apex, and NavigationMixin are mocked; time series processing and color logic run for real.
 
 import { createElement } from "lwc";
-import D3StepChart from "c/d3StepChart";
+import D3StepChartSoql from "c/d3StepChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -101,7 +101,7 @@ const SINGLE_SERIES_DATA = [
 
 const flushPromises = () => new Promise(process.nextTick);
 
-describe("c-d3-step-chart integration", () => {
+describe("c-d3-step-chart-soql integration", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -140,7 +140,7 @@ describe("c-d3-step-chart integration", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-step-chart", { is: D3StepChart });
+    element = createElement("c-d3-step-chart-soql", { is: D3StepChartSoql });
 
     Object.assign(element, {
       dateField: "CloseDate",

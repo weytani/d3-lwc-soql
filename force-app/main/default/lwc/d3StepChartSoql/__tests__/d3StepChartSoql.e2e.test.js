@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the d3StepChart Lightning Web Component.
+// ABOUTME: End-to-end lifecycle tests for the d3StepChartSoql Lightning Web Component.
 // ABOUTME: Verifies full pipeline: D3 load, time series processing, step-line rendering, cleanup, and multi-instance isolation.
 
 import { createElement } from "lwc";
-import D3StepChart from "c/d3StepChart";
+import D3StepChartSoql from "c/d3StepChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -121,8 +121,8 @@ function flushPromises() {
 let consoleErrorSpy;
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-step-chart", {
-    is: D3StepChart
+  const element = createElement("c-d3-step-chart-soql", {
+    is: D3StepChartSoql
   });
 
   Object.assign(element, {
@@ -138,7 +138,7 @@ async function createChart(props = {}) {
   return element;
 }
 
-describe("c-d3-step-chart e2e", () => {
+describe("c-d3-step-chart-soql e2e", () => {
   let mockD3;
 
   beforeEach(() => {

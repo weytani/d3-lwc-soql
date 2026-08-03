@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3StepChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3StepChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data sources, date parsing, multi-series, config, theme, a11y, and responsive behavior.
 
 import { createElement } from "lwc";
-import D3StepChart from "c/d3StepChart";
+import D3StepChartSoql from "c/d3StepChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -113,7 +113,7 @@ const EU_DATE_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-step-chart", () => {
+describe("c-d3-step-chart-soql", () => {
   let element;
   let consoleErrorSpy;
 
@@ -149,8 +149,8 @@ describe("c-d3-step-chart", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-step-chart", {
-      is: D3StepChart
+    element = createElement("c-d3-step-chart-soql", {
+      is: D3StepChartSoql
     });
 
     Object.assign(element, {
@@ -171,8 +171,8 @@ describe("c-d3-step-chart", () => {
 
   describe("initialization", () => {
     it("shows loading spinner initially", () => {
-      element = createElement("c-d3-step-chart", {
-        is: D3StepChart
+      element = createElement("c-d3-step-chart-soql", {
+        is: D3StepChartSoql
       });
       element.dateField = "CloseDate";
       element.valueField = "Amount";
