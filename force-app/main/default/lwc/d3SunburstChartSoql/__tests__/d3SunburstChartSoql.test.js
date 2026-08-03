@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the D3 sunburst chart Lightning Web Component.
+// ABOUTME: Unit tests for the D3 sunburst chart (SOQL) Lightning Web Component.
 // ABOUTME: Covers initialization, hierarchy data handling, aggregation, themes, config, events, tooltips, responsive behavior, and partition rendering details.
 
 import { createElement } from "lwc";
-import D3SunburstChart from "c/d3SunburstChart";
+import D3SunburstChartSoql from "c/d3SunburstChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -150,7 +150,7 @@ const SAMPLE_HIERARCHY = {
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-sunburst-chart", () => {
+describe("c-d3-sunburst-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -201,7 +201,9 @@ describe("c-d3-sunburst-chart", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-sunburst-chart", { is: D3SunburstChart });
+    element = createElement("c-d3-sunburst-chart-soql", {
+      is: D3SunburstChartSoql
+    });
     Object.assign(element, {
       groupByField: "StageName",
       valueField: "Amount",
@@ -216,7 +218,9 @@ describe("c-d3-sunburst-chart", () => {
 
   describe("initialization", () => {
     it("shows loading spinner initially", () => {
-      element = createElement("c-d3-sunburst-chart", { is: D3SunburstChart });
+      element = createElement("c-d3-sunburst-chart-soql", {
+        is: D3SunburstChartSoql
+      });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
       document.body.appendChild(element);
@@ -515,7 +519,9 @@ describe("c-d3-sunburst-chart", () => {
 
   describe("getters", () => {
     it("hasData is false before data loads", () => {
-      element = createElement("c-d3-sunburst-chart", { is: D3SunburstChart });
+      element = createElement("c-d3-sunburst-chart-soql", {
+        is: D3SunburstChartSoql
+      });
       expect(element.hasData).toBeFalsy();
     });
 

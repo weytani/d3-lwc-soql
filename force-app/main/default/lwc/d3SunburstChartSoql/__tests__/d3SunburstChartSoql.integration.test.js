@@ -1,13 +1,13 @@
-// ABOUTME: End-to-end lifecycle tests for the D3 Sunburst Chart component.
-// ABOUTME: Verifies full render pipeline, multi-instance isolation, data flow, and pristine console using real services with mocked D3.
+// ABOUTME: Integration tests for d3SunburstChartSoql verifying real service interactions.
+// ABOUTME: Tests real dataService.buildHierarchy nesting, themeService colors, and chartUtils formatting against mock D3.
 
 import { createElement } from "lwc";
-import D3SunburstChart from "c/d3SunburstChart";
+import D3SunburstChartSoql from "c/d3SunburstChartSoql";
 import { loadD3 } from "c/d3Lib";
+import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
 // ═══════════════════════════════════════════════════════════════
-// MOCK SETUP: Only mock D3 lib, Apex, navigation, and toast
-// Real modules: c/dataService, c/themeService, c/chartUtils
+// MOCKS — Only external dependencies, NOT real utility services
 // ═══════════════════════════════════════════════════════════════
 
 jest.mock("c/d3Lib", () => ({
@@ -22,37 +22,26 @@ jest.mock(
   { virtual: true }
 );
 
+jest.mock(
+  "lightning/platformShowToastEvent",
+  () => ({
+    ShowToastEvent: jest.fn()
+  }),
+  { virtual: true }
+);
+
+const NAVIGATE_SYMBOL = Symbol.for("NavigationMixin.Navigate");
 const mockNavigate = jest.fn();
 jest.mock(
   "lightning/navigation",
   () => {
-    const NavMixin = jest.fn((Base) => {
+    const NavigationMixin = (Base) => {
       return class extends Base {
-        [Symbol.for("NavigationMixin.Navigate")] = mockNavigate;
+        [NAVIGATE_SYMBOL] = mockNavigate;
       };
-    });
-    NavMixin.Navigate = Symbol.for("NavigationMixin.Navigate");
-    NavMixin.GenerateUrl = Symbol.for("NavigationMixin.GenerateUrl");
-    return { NavigationMixin: NavMixin };
-  },
-  { virtual: true }
-);
-
-jest.mock(
-  "lightning/platformShowToastEvent",
-  () => {
-    return {
-      ShowToastEvent: class ShowToastEvent extends CustomEvent {
-        constructor(toast) {
-          super("lightning__showtoast", {
-            composed: true,
-            cancelable: true,
-            bubbles: true,
-            detail: toast
-          });
-        }
-      }
     };
+    NavigationMixin.Navigate = NAVIGATE_SYMBOL;
+    return { NavigationMixin };
   },
   { virtual: true }
 );
@@ -140,17 +129,20 @@ const SAMPLE_DATA = [
   { StageName: "Closed Won", Type: "New", Amount: 500 },
   { StageName: "Closed Won", Type: "Existing", Amount: 300 }
 ];
+// buildHierarchy([... ], ["StageName","Type"], "Amount", "Sum") =>
+//   Root -> Prospecting(350) -> [New(300), Existing(50)]
+//        -> Closed Won(800)  -> [New(500), Existing(300)]
+// Total leaf sum = 1150.
 
 // ═══════════════════════════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════════════════════════
 
-// eslint-disable-next-line @lwc/lwc/no-async-operation
-const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
+const flushPromises = () => new Promise(process.nextTick);
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-sunburst-chart", {
-    is: D3SunburstChart
+  const element = createElement("c-d3-sunburst-chart-soql", {
+    is: D3SunburstChartSoql
   });
 
   Object.assign(element, {
@@ -159,12 +151,17 @@ async function createChart(props = {}) {
     valueField: "Amount",
     operation: "Sum",
     recordCollection: SAMPLE_DATA,
+    theme: "Salesforce Standard",
     ...props
   });
 
   document.body.appendChild(element);
+
+  // Allow connectedCallback (async d3 load + data processing) to resolve
   await flushPromises();
+  // Allow renderedCallback (chart init after state settles) to fire
   await flushPromises();
+
   return element;
 }
 
@@ -172,12 +169,16 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-sunburst-chart e2e", () => {
+describe("c-d3-sunburst-chart-soql integration", () => {
+  let mockD3;
   let consoleErrorSpy;
   let consoleWarnSpy;
 
   beforeEach(() => {
     jest.clearAllMocks();
+    mockD3 = createMockD3();
+    loadD3.mockResolvedValue(mockD3);
+    executeQuery.mockResolvedValue(SAMPLE_DATA);
 
     consoleErrorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
     consoleWarnSpy = jest.spyOn(console, "warn").mockImplementation(() => {});
@@ -207,150 +208,124 @@ describe("c-d3-sunburst-chart e2e", () => {
   });
 
   // ═══════════════════════════════════════════════════════════════
-  // FULL RENDER LIFECYCLE
+  // REAL HIERARCHY FLOWS INTO mockD3
   // ═══════════════════════════════════════════════════════════════
 
-  describe("full render lifecycle", () => {
-    it("creates sunburst end-to-end with correct D3 calls and no console errors", async () => {
-      const mockD3 = createMockD3();
-      loadD3.mockResolvedValue(mockD3);
-
-      const element = await createChart();
-      await flushPromises();
-
-      expect(loadD3).toHaveBeenCalled();
-      expect(mockD3.hierarchy).toHaveBeenCalled();
-      expect(mockD3.partition).toHaveBeenCalled();
-      expect(mockD3.arc).toHaveBeenCalled();
-
-      const appendCalls = mockD3.append.mock.calls.map((c) => c[0]);
-      expect(appendCalls).toContain("svg");
-
-      const chartContainer =
-        element.shadowRoot.querySelector(".chart-container");
-      expect(chartContainer).toBeTruthy();
-
-      const spinner = element.shadowRoot.querySelector("lightning-spinner");
-      expect(spinner).toBeFalsy();
-
-      // Pristine console — success path asserts console.error was NOT called.
-      expect(consoleErrorSpy).not.toHaveBeenCalled();
-    });
-
-    it("cleanup removes resize handler and tooltip on disconnect with no errors", async () => {
-      const mockDisconnect = jest.fn();
-      global.ResizeObserver = jest.fn().mockImplementation(() => ({
-        observe: jest.fn(),
-        unobserve: jest.fn(),
-        disconnect: mockDisconnect
-      }));
-
-      const mockD3 = createMockD3();
-      loadD3.mockResolvedValue(mockD3);
-
-      const element = await createChart();
-      await flushPromises();
-
-      const chartContainer =
-        element.shadowRoot.querySelector(".chart-container");
-      expect(chartContainer).toBeTruthy();
-
-      document.body.removeChild(element);
-      expect(mockDisconnect).toHaveBeenCalled();
-      expect(consoleErrorSpy).not.toHaveBeenCalled();
-    });
-  });
-
-  // ═══════════════════════════════════════════════════════════════
-  // MULTI-INSTANCE ISOLATION
-  // ═══════════════════════════════════════════════════════════════
-
-  describe("multi-instance isolation", () => {
-    it("two sunburst instances render independently without cross-talk", async () => {
-      const mockD3a = createMockD3();
-      loadD3.mockResolvedValue(mockD3a);
-      const elementA = await createChart({ theme: "Salesforce Standard" });
-      await flushPromises();
-
-      const mockD3b = createMockD3();
-      loadD3.mockResolvedValue(mockD3b);
-      const elementB = await createChart({ theme: "Warm" });
-      await flushPromises();
-
-      expect(
-        elementA.shadowRoot.querySelector(".chart-container")
-      ).toBeTruthy();
-      expect(
-        elementB.shadowRoot.querySelector(".chart-container")
-      ).toBeTruthy();
-
-      // Each instance drove its own mock D3 partition layout.
-      expect(mockD3a.partition).toHaveBeenCalled();
-      expect(mockD3b.partition).toHaveBeenCalled();
-      expect(consoleErrorSpy).not.toHaveBeenCalled();
-    });
-  });
-
-  // ═══════════════════════════════════════════════════════════════
-  // DATA-FLOW VERIFICATION (exact values)
-  // ═══════════════════════════════════════════════════════════════
-
-  describe("data-flow verification", () => {
-    it("real aggregated hierarchy reaches d3.hierarchy with exact summed values", async () => {
-      const mockD3 = createMockD3();
-      loadD3.mockResolvedValue(mockD3);
-
+  describe("real buildHierarchy result flows into D3", () => {
+    it("d3.hierarchy receives the real nested { name, children } tree", async () => {
       await createChart({
         groupByField: "StageName",
         secondaryGroupByField: "Type",
         valueField: "Amount",
         operation: "Sum"
       });
-      await flushPromises();
 
+      expect(mockD3.hierarchy).toHaveBeenCalled();
       const rootArg = mockD3.hierarchy.mock.calls[0][0];
-      const closedWon = rootArg.children.find((c) => c.name === "Closed Won");
-      // Closed Won total = New(500) + Existing(300) = 800.
-      const closedWonTotal = closedWon.children.reduce(
-        (s, c) => s + c.value,
-        0
+      expect(rootArg.name).toBe("Root");
+      expect(rootArg.children.length).toBe(2);
+
+      const labels = rootArg.children.map((c) => c.name).sort();
+      expect(labels).toEqual(["Closed Won", "Prospecting"]);
+
+      const prospecting = rootArg.children.find(
+        (c) => c.name === "Prospecting"
       );
-      expect(closedWonTotal).toBe(800);
-      expect(consoleErrorSpy).not.toHaveBeenCalled();
+      expect(prospecting.children).toBeDefined();
+      const prospectingNew = prospecting.children.find((c) => c.name === "New");
+      // Real dataService.buildHierarchy Sum: Prospecting/New = 100 + 200 = 300.
+      expect(prospectingNew.value).toBe(300);
+    });
+
+    it("partition layout is invoked with the real hierarchy", async () => {
+      await createChart({
+        groupByField: "StageName",
+        secondaryGroupByField: "Type",
+        valueField: "Amount",
+        operation: "Sum"
+      });
+      expect(mockD3.partition).toHaveBeenCalled();
+      const partitionFn = mockD3.partition.mock.results[0].value;
+      expect(partitionFn.size).toHaveBeenCalled();
     });
   });
 
   // ═══════════════════════════════════════════════════════════════
-  // ERROR → RECOVERY FLOW
+  // REAL THEMESERVICE PALETTE FLOWS INTO ARC FILLS
   // ═══════════════════════════════════════════════════════════════
 
-  describe("error recovery flow", () => {
-    it("shows error state when D3 fails to load", async () => {
-      loadD3.mockRejectedValue(new Error("Network failure loading D3"));
+  describe("real themeService colors flow into arc fills", () => {
+    it("Salesforce Standard palette hex is applied to arc fills", async () => {
+      await createChart({
+        groupByField: "StageName",
+        secondaryGroupByField: "Type",
+        valueField: "Amount",
+        operation: "Sum",
+        theme: "Salesforce Standard"
+      });
 
-      const element = await createChart();
-      await flushPromises();
-      await flushPromises();
-
-      const errorElement = element.shadowRoot.querySelector(
-        ".slds-text-color_error"
+      // renderChart calls .attr("fill", fn); the fn resolves to real palette hex.
+      const fillCalls = mockD3.attr.mock.calls.filter((c) => c[0] === "fill");
+      expect(fillCalls.length).toBeGreaterThan(0);
+      const fillResolver = fillCalls[0][1];
+      expect(typeof fillResolver).toBe("function");
+      // buildHierarchy preserves row order, so the first top-level node is
+      // "Prospecting" (index 0) => palette[0] = #1589EE.
+      const color = fillResolver(
+        { depth: 1, parent: null, data: { name: "Prospecting" } },
+        0
       );
-      expect(errorElement).toBeTruthy();
+      expect(color).toBe("#1589EE");
+    });
 
-      const chartContainer =
-        element.shadowRoot.querySelector(".chart-container");
-      expect(chartContainer).toBeFalsy();
-
-      const spinner = element.shadowRoot.querySelector("lightning-spinner");
-      expect(spinner).toBeFalsy();
-
-      // Error path: the component logs "D3SunburstChart initialization error".
-      // Filter that expected log out, then assert no OTHER console errors.
-      const unexpected = consoleErrorSpy.mock.calls.filter(
-        (call) =>
-          !String(call[0]).includes("D3SunburstChart initialization error")
+    it("Warm palette hex is applied for the Warm theme", async () => {
+      await createChart({
+        groupByField: "StageName",
+        secondaryGroupByField: "Type",
+        valueField: "Amount",
+        operation: "Sum",
+        theme: "Warm"
+      });
+      const fillCalls = mockD3.attr.mock.calls.filter((c) => c[0] === "fill");
+      const fillResolver = fillCalls[0][1];
+      // "Prospecting" is the first top-level node (index 0).
+      const color = fillResolver(
+        { depth: 1, parent: null, data: { name: "Prospecting" } },
+        0
       );
-      expect(unexpected.length).toBe(0);
+      // Warm palette index 0 = #FF6B6B (spec §8 integration palette reference).
+      expect(color).toBe("#FF6B6B");
+    });
+  });
+
+  // ═══════════════════════════════════════════════════════════════
+  // EVENT PIPELINE
+  // ═══════════════════════════════════════════════════════════════
+
+  describe("arc click pipeline", () => {
+    it("arc click dispatches arcclick with real label/value and click handler registered", async () => {
+      const element = await createChart({
+        objectApiName: "Opportunity",
+        groupByField: "StageName",
+        secondaryGroupByField: "Type",
+        valueField: "Amount",
+        filterField: "StageName"
+      });
+
+      const onCalls = mockD3.on.mock.calls;
+      const clickCalls = onCalls.filter((c) => c[0] === "click");
+      expect(clickCalls.length).toBeGreaterThan(0);
+
+      const handler = jest.fn();
+      element.addEventListener("arcclick", handler);
+      // Invoke the registered click handler with a real-shaped node.
+      const clickFn = clickCalls[0][1];
+      clickFn({}, { data: { name: "Prospecting" }, value: 350, depth: 1 });
+      expect(handler).toHaveBeenCalledTimes(1);
+      const detail = handler.mock.calls[0][0].detail;
+      expect(detail.label).toBe("Prospecting");
+      expect(detail.value).toBe(350);
+      expect(detail.filterField).toBe("StageName");
     });
   });
 });
