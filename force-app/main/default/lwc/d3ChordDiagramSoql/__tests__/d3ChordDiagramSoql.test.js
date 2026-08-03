@@ -1,9 +1,9 @@
-// force-app/main/default/lwc/d3ChordDiagram/__tests__/d3ChordDiagram.test.js
+// force-app/main/default/lwc/d3ChordDiagramSoql/__tests__/d3ChordDiagramSoql.test.js
 // ABOUTME: Unit tests for the D3 chord diagram Lightning Web Component.
 // ABOUTME: Covers initialization, data sources, matrix building, themes, config, events, tooltips, responsive behavior, and rendering details.
 
 import { createElement } from "lwc";
-import D3ChordDiagram from "c/d3ChordDiagram";
+import D3ChordDiagramSoql from "c/d3ChordDiagramSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getMultiGroupData from "@salesforce/apex/D3ChartController.getMultiGroupData";
@@ -153,7 +153,7 @@ const SERVER_EDGES = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-chord-diagram", () => {
+describe("c-d3-chord-diagram-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -195,8 +195,8 @@ describe("c-d3-chord-diagram", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-chord-diagram", {
-      is: D3ChordDiagram
+    element = createElement("c-d3-chord-diagram-soql", {
+      is: D3ChordDiagramSoql
     });
 
     Object.assign(element, {
@@ -219,7 +219,9 @@ describe("c-d3-chord-diagram", () => {
 
   describe("initialization", () => {
     it("shows loading spinner initially", () => {
-      element = createElement("c-d3-chord-diagram", { is: D3ChordDiagram });
+      element = createElement("c-d3-chord-diagram-soql", {
+        is: D3ChordDiagramSoql
+      });
       element.groupByField = "StageName";
       element.seriesField = "LeadSource";
       element.recordCollection = SAMPLE_DATA;

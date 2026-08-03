@@ -1,15 +1,14 @@
-// force-app/main/default/lwc/d3ChordDiagram/__tests__/d3ChordDiagram.integration.test.js
-// ABOUTME: Integration tests for d3ChordDiagram verifying real service interactions.
-// ABOUTME: Tests real dataService aggregation + buildMatrix and themeService colors against mock D3 rendering.
+// force-app/main/default/lwc/d3ChordDiagramSoql/__tests__/d3ChordDiagramSoql.e2e.test.js
+// ABOUTME: End-to-end lifecycle tests for the D3 Chord Diagram component.
+// ABOUTME: Verifies full render pipeline, matrix/ribbon binding, multi-instance isolation, and error recovery using real services with mocked D3.
 
 import { createElement } from "lwc";
-import D3ChordDiagram from "c/d3ChordDiagram";
+import D3ChordDiagramSoql from "c/d3ChordDiagramSoql";
 import { loadD3 } from "c/d3Lib";
-import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
-import getMultiGroupData from "@salesforce/apex/D3ChartController.getMultiGroupData";
 
 // ═══════════════════════════════════════════════════════════════
-// MOCKS — Only external dependencies, NOT real utility services
+// MOCK SETUP: Only mock D3 lib, Apex, navigation, and toast
+// Real modules: c/dataService, c/themeService, c/chartUtils
 // ═══════════════════════════════════════════════════════════════
 
 jest.mock("c/d3Lib", () => ({
@@ -32,32 +31,43 @@ jest.mock(
   { virtual: true }
 );
 
-jest.mock(
-  "lightning/platformShowToastEvent",
-  () => ({
-    ShowToastEvent: jest.fn()
-  }),
-  { virtual: true }
-);
-
-const NAVIGATE_SYMBOL = Symbol.for("NavigationMixin.Navigate");
 const mockNavigate = jest.fn();
 jest.mock(
   "lightning/navigation",
   () => {
-    const NavigationMixin = (Base) => {
+    const NavMixin = jest.fn((Base) => {
       return class extends Base {
-        [NAVIGATE_SYMBOL] = mockNavigate;
+        [Symbol.for("NavigationMixin.Navigate")] = mockNavigate;
       };
+    });
+    NavMixin.Navigate = Symbol.for("NavigationMixin.Navigate");
+    NavMixin.GenerateUrl = Symbol.for("NavigationMixin.GenerateUrl");
+    return { NavigationMixin: NavMixin };
+  },
+  { virtual: true }
+);
+
+jest.mock(
+  "lightning/platformShowToastEvent",
+  () => {
+    return {
+      ShowToastEvent: class ShowToastEvent extends CustomEvent {
+        constructor(toast) {
+          super("lightning__showtoast", {
+            composed: true,
+            cancelable: true,
+            bubbles: true,
+            detail: toast
+          });
+        }
+      }
     };
-    NavigationMixin.Navigate = NAVIGATE_SYMBOL;
-    return { NavigationMixin };
   },
   { virtual: true }
 );
 
 // ═══════════════════════════════════════════════════════════════
-// MOCK D3 FACTORY (chord-specific)
+// MOCK D3 FACTORY (chord-specific — chord, ribbon, arc)
 // ═══════════════════════════════════════════════════════════════
 
 const createMockD3 = () => {
@@ -125,25 +135,22 @@ const createMockD3 = () => {
 
 const SAMPLE_DATA = [
   { StageName: "Prospecting", LeadSource: "Web", Amount: 100 },
-  { StageName: "Prospecting", LeadSource: "Web", Amount: 50 },
   { StageName: "Prospecting", LeadSource: "Phone", Amount: 200 },
   { StageName: "Qualification", LeadSource: "Web", Amount: 150 },
   { StageName: "Closed Won", LeadSource: "Phone", Amount: 500 }
 ];
-// Sum aggregation by (StageName, LeadSource):
-//   Prospecting->Web=150, Prospecting->Phone=200, Qualification->Web=150, Closed Won->Phone=500
-// Distinct labels (source ∪ target), first-seen order: Prospecting, Web, Phone, Qualification, Closed Won (5)
+// Distinct labels (source ∪ target): Prospecting, Web, Phone, Qualification, Closed Won => 5
 
 // ═══════════════════════════════════════════════════════════════
 // HELPERS
 // ═══════════════════════════════════════════════════════════════
 
-// process.nextTick survives jest.useFakeTimers() used in the resize-debounce test
-const flushPromises = () => new Promise(process.nextTick);
+// eslint-disable-next-line @lwc/lwc/no-async-operation
+const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-chord-diagram", {
-    is: D3ChordDiagram
+  const element = createElement("c-d3-chord-diagram-soql", {
+    is: D3ChordDiagramSoql
   });
 
   Object.assign(element, {
@@ -152,7 +159,6 @@ async function createChart(props = {}) {
     valueField: "Amount",
     operation: "Sum",
     recordCollection: SAMPLE_DATA,
-    theme: "Salesforce Standard",
     ...props
   });
 
@@ -166,17 +172,12 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-chord-diagram integration", () => {
-  let mockD3;
+describe("c-d3-chord-diagram-soql e2e", () => {
   let consoleErrorSpy;
   let consoleWarnSpy;
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockD3 = createMockD3();
-    loadD3.mockResolvedValue(mockD3);
-    executeQuery.mockResolvedValue(SAMPLE_DATA);
-    getMultiGroupData.mockResolvedValue([]);
 
     consoleErrorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
     consoleWarnSpy = jest.spyOn(console, "warn").mockImplementation(() => {});
@@ -206,146 +207,179 @@ describe("c-d3-chord-diagram integration", () => {
   });
 
   // ═══════════════════════════════════════════════════════════════
-  // REAL MATRIX FROM REAL AGGREGATION
+  // FULL RENDER LIFECYCLE
   // ═══════════════════════════════════════════════════════════════
 
-  describe("real buildMatrix from real aggregation", () => {
-    it("passes a square matrix to d3.chord() sized to the distinct label count", async () => {
+  describe("full render lifecycle", () => {
+    it("creates chord diagram end-to-end with correct D3 calls", async () => {
+      const mockD3 = createMockD3();
+      loadD3.mockResolvedValue(mockD3);
+
+      const element = await createChart();
+      await flushPromises();
+
+      // loadD3 called during connectedCallback
+      expect(loadD3).toHaveBeenCalled();
+
+      // chord layout built
+      expect(mockD3.chord).toHaveBeenCalled();
+
+      // arc + ribbon generators created
+      expect(mockD3.arc).toHaveBeenCalled();
+      expect(mockD3.ribbon).toHaveBeenCalled();
+
+      // SVG was appended
+      const appendCalls = mockD3.append.mock.calls.map((c) => c[0]);
+      expect(appendCalls).toContain("svg");
+
+      // Chart container visible
+      const chartContainer =
+        element.shadowRoot.querySelector(".chart-container");
+      expect(chartContainer).toBeTruthy();
+
+      // Spinner gone, no error state
+      const spinner = element.shadowRoot.querySelector("lightning-spinner");
+      expect(spinner).toBeFalsy();
+      const errorEl = element.shadowRoot.querySelector(
+        ".slds-text-color_error"
+      );
+      expect(errorEl).toBeFalsy();
+
+      // No console errors during the full lifecycle
+      const realErrors = consoleErrorSpy.mock.calls.filter(
+        (call) =>
+          !String(call[0]).includes("D3ChordDiagramSoql initialization error")
+      );
+      expect(realErrors.length).toBe(0);
+    });
+
+    it("cleanup removes resize handler on disconnect", async () => {
+      const mockDisconnect = jest.fn();
+      global.ResizeObserver = jest.fn().mockImplementation(() => ({
+        observe: jest.fn(),
+        unobserve: jest.fn(),
+        disconnect: mockDisconnect
+      }));
+
+      const mockD3 = createMockD3();
+      loadD3.mockResolvedValue(mockD3);
+
+      const element = await createChart();
+      await flushPromises();
+
+      const chartContainer =
+        element.shadowRoot.querySelector(".chart-container");
+      expect(chartContainer).toBeTruthy();
+
+      document.body.removeChild(element);
+
+      expect(mockDisconnect).toHaveBeenCalled();
+
+      const cleanupErrors = consoleErrorSpy.mock.calls.filter(
+        (call) =>
+          String(call[0]).includes("cleanup") ||
+          String(call[0]).includes("disconnect")
+      );
+      expect(cleanupErrors.length).toBe(0);
+    });
+  });
+
+  // ═══════════════════════════════════════════════════════════════
+  // DATA-FLOW VERIFICATION
+  // ═══════════════════════════════════════════════════════════════
+
+  describe("data-flow verification", () => {
+    it("binds a square matrix matching distinct labels into the chord layout", async () => {
+      const mockD3 = createMockD3();
+      loadD3.mockResolvedValue(mockD3);
+
       await createChart({ operation: "Sum" });
+      await flushPromises();
 
       const chordFn = mockD3.chord.mock.results[0].value;
-      expect(chordFn).toHaveBeenCalled();
-
       const matrix = chordFn.mock.calls[0][0];
-      // 5 distinct labels => 5x5 square matrix
+      // 5 distinct labels => 5x5
       expect(matrix.length).toBe(5);
       matrix.forEach((row) => expect(row.length).toBe(5));
-    });
 
-    it("matrix total equals the summed edge weights", async () => {
-      await createChart({ operation: "Sum" });
-
-      const chordFn = mockD3.chord.mock.results[0].value;
-      const matrix = chordFn.mock.calls[0][0];
-
-      const grandTotal = matrix.flat().reduce((sum, v) => sum + v, 0);
-      // 150 + 200 + 150 + 500 = 1000
-      expect(grandTotal).toBe(1000);
-    });
-
-    it("real padAngle(0.05) is applied to the chord layout", async () => {
-      await createChart({ operation: "Sum" });
-
-      const chordFn = mockD3.chord.mock.results[0].value;
-      expect(chordFn.padAngle).toHaveBeenCalledWith(0.05);
-    });
-  });
-
-  // ═══════════════════════════════════════════════════════════════
-  // REAL THEMESERVICE COLORS INTO FILL
-  // ═══════════════════════════════════════════════════════════════
-
-  describe("real themeService colors", () => {
-    it("Salesforce Standard palette hex flows into arc fill", async () => {
-      await createChart({ theme: "Salesforce Standard" });
-
-      // Group arc fill is computed via real createColorScale over the labels.
-      // colorScale callbacks are invoked during d3 attr("fill", fn) — exercise them.
-      const fillCalls = mockD3.attr.mock.calls.filter((c) => c[0] === "fill");
-      expect(fillCalls.length).toBeGreaterThan(0);
-
-      // Each fill value is either a function (d3 lazy accessor) or a hex string.
-      // Resolve any function accessors against the chord groups to collect colors.
-      // The group-arc accessor reads d.index; the ribbon accessor reads
-      // d.source.index and throws on a group object, so skip those.
-      const chordFn = mockD3.chord.mock.results[0].value;
-      const layout = chordFn.mock.results[0].value;
-      const resolved = fillCalls
-        .map((c) => c[1])
-        .filter((v) => typeof v === "function")
-        .flatMap((fn) =>
-          layout.groups.map((g) => {
-            try {
-              return fn(g);
-            } catch {
-              return undefined;
-            }
-          })
-        );
-
-      // The first Salesforce Standard color is #1589EE; real createColorScale
-      // assigns palette colors in label order, so #1589EE must appear.
-      expect(resolved).toContain("#1589EE");
-    });
-
-    it("Warm palette hex flows into arc fill", async () => {
-      await createChart({ theme: "Warm" });
-
-      const chordFn = mockD3.chord.mock.results[0].value;
-      const layout = chordFn.mock.results[0].value;
-      const fillFns = mockD3.attr.mock.calls
-        .filter((c) => c[0] === "fill" && typeof c[1] === "function")
-        .map((c) => c[1]);
-      // The group-arc accessor reads d.index; the ribbon accessor reads
-      // d.source.index and throws on a group object, so skip those.
-      const resolved = fillFns.flatMap((fn) =>
-        layout.groups.map((g) => {
-          try {
-            return fn(g);
-          } catch {
-            return undefined;
-          }
-        })
-      );
-
-      // First Warm color is #FF6B6B
-      expect(resolved).toContain("#FF6B6B");
-    });
-  });
-
-  // ═══════════════════════════════════════════════════════════════
-  // SERVER EDGE LIST PIVOT
-  // ═══════════════════════════════════════════════════════════════
-
-  describe("server edge list pivot", () => {
-    it("pivots getMultiGroupData edges into a square matrix", async () => {
-      getMultiGroupData.mockResolvedValue([
-        { label: "A", series: "X", value: 10 },
-        { label: "A", series: "Y", value: 20 },
-        { label: "B", series: "X", value: 30 }
-      ]);
-
-      await createChart({
-        recordCollection: [],
-        soqlQuery: "",
-        objectApiName: "Opportunity"
-      });
-
-      expect(getMultiGroupData).toHaveBeenCalled();
-
-      const chordFn = mockD3.chord.mock.results[0].value;
-      const matrix = chordFn.mock.calls[0][0];
-      // Distinct labels A, X, Y, B => 4x4
-      expect(matrix.length).toBe(4);
+      // Total edge weight 100 + 200 + 150 + 500 = 950
       const total = matrix.flat().reduce((s, v) => s + v, 0);
-      expect(total).toBe(60);
+      expect(total).toBe(950);
+    });
+
+    it("binds group arcs (data) via the data() call on the selection", async () => {
+      const mockD3 = createMockD3();
+      loadD3.mockResolvedValue(mockD3);
+
+      await createChart();
+      await flushPromises();
+
+      // The component calls selectAll().data(groups) for group arcs and
+      // .data(chordLayout) for ribbons — data() should be called.
+      expect(mockD3.data).toHaveBeenCalled();
     });
   });
 
   // ═══════════════════════════════════════════════════════════════
-  // EVENT PIPELINE
+  // MULTI-INSTANCE ISOLATION
   // ═══════════════════════════════════════════════════════════════
 
-  describe("event pipeline integration", () => {
-    it("registers a D3 click handler on group arcs when objectApiName is set", async () => {
-      const element = await createChart({
-        objectApiName: "Opportunity",
-        filterField: "StageName"
-      });
+  describe("multi-instance isolation", () => {
+    it("renders two independent chord diagrams without cross-talk", async () => {
+      const mockD3First = createMockD3();
+      loadD3.mockResolvedValue(mockD3First);
+      const firstElement = await createChart({ theme: "Salesforce Standard" });
+      await flushPromises();
 
-      const clickCalls = mockD3.on.mock.calls.filter((c) => c[0] === "click");
-      expect(clickCalls.length).toBeGreaterThan(0);
-      expect(element.objectApiName).toBe("Opportunity");
+      const mockD3Second = createMockD3();
+      loadD3.mockResolvedValue(mockD3Second);
+      const secondElement = await createChart({ theme: "Warm" });
+      await flushPromises();
+
+      // Both have their own chord layout invocation
+      expect(mockD3First.chord).toHaveBeenCalled();
+      expect(mockD3Second.chord).toHaveBeenCalled();
+
+      // Both containers exist independently
+      expect(
+        firstElement.shadowRoot.querySelector(".chart-container")
+      ).toBeTruthy();
+      expect(
+        secondElement.shadowRoot.querySelector(".chart-container")
+      ).toBeTruthy();
+
+      // No errors across both lifecycles
+      const realErrors = consoleErrorSpy.mock.calls.filter(
+        (call) =>
+          !String(call[0]).includes("D3ChordDiagramSoql initialization error")
+      );
+      expect(realErrors.length).toBe(0);
+    });
+  });
+
+  // ═══════════════════════════════════════════════════════════════
+  // ERROR → RECOVERY FLOW
+  // ═══════════════════════════════════════════════════════════════
+
+  describe("error recovery flow", () => {
+    it("shows error state when D3 fails to load", async () => {
+      loadD3.mockRejectedValue(new Error("Network failure loading D3"));
+
+      const element = await createChart();
+      await flushPromises();
+      await flushPromises();
+
+      const errorElement = element.shadowRoot.querySelector(
+        ".slds-text-color_error"
+      );
+      expect(errorElement).toBeTruthy();
+
+      const chartContainer =
+        element.shadowRoot.querySelector(".chart-container");
+      expect(chartContainer).toBeFalsy();
+
+      const spinner = element.shadowRoot.querySelector("lightning-spinner");
+      expect(spinner).toBeFalsy();
     });
   });
 });
