@@ -5,11 +5,92 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-08-03
 
-Repo split from `weytani/d3-lwc` at the `v2.1.0` tag — the last point where all 40 charts
-carry the SOQL/Apex path. This repo's own semver line starts at 1.0.0 (the GraphQL-strip
-sweep). Inherited tags are preserved as `legacy/v*`:
+First release of **d3-lwc-soql**, the pure shared-module Apex/SOQL line split from
+`weytani/d3-lwc` at its `v2.1.0` tag. This release strips the hybrid GraphQL path from
+every chart, renames all 40 to their `*Soql` identity, restores the gantt chart's Apex/SOQL
+path, and ships this line's own showcase pages and live-org QA gate.
+
+### Added
+
+- **`*Soql` suffix on all 40 chart bundles** — folder + exported class `d3XxxSoql`
+  (e.g. `d3BarChartSoql`), component tag `c-d3-xxx-soql`, `.js-meta.xml` `<masterLabel>`
+  gains ` (SOQL)`, disambiguating from any unsuffixed legacy org instance and from the
+  sibling `d3-lwc-graphql` line's `*Graphql`-suffixed components.
+- **`d3_soql_showcase_1`–`4` Lightning app pages** (10 charts each, all 40 placed exactly
+  once), matching `d3_soql_showcase_1`–`4` CustomTabs, and the `D3_Soql_Showcase`
+  permission set granting their tab visibility (CustomTab deploys alone grant none).
+  Deployed to AGENT: classes/staticresources → the 40 `*Soql` bundles + 4 shared modules
+  wholesale → flexipages/tabs/permset, in that dependency order.
+- **Playwright live-org sweep rig** (`npm run test:e2e:live`, local only, never CI) —
+  walks all four showcase pages, asserts real SVG marks per chart (a calibrated
+  `minSvgDescendants` floor per chart type), zero console errors, and a pixel-diff
+  against 40 committed baseline PNGs (`[D3DEMO]`-seeded synthetic Opportunity data,
+  except the choropleth's real-but-fully-aggregated Account `BillingState`/
+  `AnnualRevenue` state-level sums). A durable DOM-level `minDistinctFills` assertion
+  pins the choropleth's "N real data states shaded distinctly from the no-data default"
+  claim into the spec, so it survives future runs without a throwaway diagnostic script.
+  Two clean full-sweep runs recorded at ship time.
+
+### Changed (BREAKING)
+
+- **The hybrid GraphQL data path is removed repo-wide.** Every chart's `@api fetchMode`
+  property, its `@wire(graphql, ...)` handler, and the `graphqlService` shared module are
+  gone. The `graphql`/`auto` dispatch collapses to the chart's existing unconditional
+  Apex/SOQL path — behavior on that path is unchanged (strip-only, no rendering edits).
+  The `lightning/graphql` Jest mock, its `moduleNameMapper` entry, and every per-chart
+  `.graphql.test.js` file are deleted; `jest.config.js` no longer references
+  `lightning/graphql` anywhere.
+- **All 40 charts renamed to their `*Soql` identity** (see Added, above) — this is a
+  component-tag and API-name breaking change for any consumer referencing the prior
+  unsuffixed names (`c-d3-bar-chart` → `c-d3-bar-chart-soql`, etc.).
+- **`d3GanttChart`'s Apex/SOQL path is restored**, from `legacy/v1.1.0` (the last release
+  that carried it, before `legacy/v2.0.0`'s GraphQL-only replacement deleted it entirely).
+  Zero independent rendering/UX hunks existed in the delta between that legacy version and
+  the pre-restore GraphQL-only bundle — the entire divergence was the GraphQL plumbing
+  swap itself, so the restore carried no additional (b)-class changes to reapply. Now
+  suffixed `d3GanttChartSoql`, sharing the library's standard 3-priority flow
+  (`recordCollection` → `getDateRangeData` server date-range fetch → `executeQuery` SOQL
+  fallback) like every other chart.
+
+### Removed
+
+- **Legacy showcase metadata retired from the repo**: the four unsuffixed `d3_lwc*`
+  FlexiPages/tabs and the `d3_graphql_test` QA-only page. Their org copies persist
+  unaffected until the joint legacy cleanup (below) — this is a repo-metadata retirement
+  only, not an org deletion.
+
+### Migration
+
+- Replace any unsuffixed chart instance still on a Lightning page/Flow with its `*Soql`
+  (` (SOQL)`) equivalent; the two do not share state or configuration.
+- The org's pre-suffix unsuffixed bundles and legacy `d3_lwc*` pages are **not** deleted
+  by this release — they retire in a dedicated joint cleanup once both this line and the
+  sibling `d3-lwc-graphql` line have their suffixed showcase pages live on the org
+  (pages deleted before bundles). Not scheduled yet.
+- `agentforce-dev`'s synced copy has **not** been migrated to the `*Soql` names by this
+  release — see the Two-Project Sync warning in `CLAUDE.md`. Its existing pages need a
+  deliberate, David-gated migration before or alongside the next sync.
+
+### Notes
+
+- **Tested** — 92 Jest suites / 3,202 tests, all green (unit/integration/e2e tiers per
+  bundle; down from the 2.1.0-era 133/3,384 as expected, since every chart's dedicated
+  `.graphql.test.js` file was deleted by the strip).
+- **Platform** — Salesforce API version 65.0; D3.js v7 served from the `d3` static
+  resource; Node.js v20 required for the Salesforce CLI / local dev server / Playwright
+  rig.
+- **Continuous integration** — GitHub Actions runs the full Jest suite on every push and
+  pull request; the Playwright live-org sweep is a local-only release gate (never CI —
+  public repo, no org credentials in GitHub Actions).
+
+## Legacy tag mapping
+
+Repo split from `weytani/d3-lwc` (now archived) at its `v2.1.0` tag — the last point where
+all 40 charts carried the SOQL/Apex path. The entries below this point are inherited
+history from that original repo, predating this repo's own `v1.0.0` release above.
+Inherited tags are preserved as `legacy/v*`:
 
 | Legacy tag                      | Meaning                                                                          |
 | ------------------------------- | -------------------------------------------------------------------------------- |
@@ -216,4 +297,4 @@ Experience Builder via `recordCollection` (Flow/parent) or `soqlQuery` (Apex).
 - **Continuous integration** — GitHub Actions runs the full Jest suite on every push
   and pull request.
 
-[1.0.0]: https://github.com/weytani/d3-lwc/releases/tag/v1.0.0
+[1.0.0]: https://github.com/weytani/d3-lwc-soql/releases/tag/v1.0.0

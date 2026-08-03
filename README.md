@@ -1,9 +1,10 @@
-> **Repo split (2026-08-02):** this is **d3-lwc-soql** — the shared-module Apex/SOQL line
-> of the former `weytani/d3-lwc` (archived). 40 charts, `soqlQuery` + `recordCollection`
-> data paths, server-side aggregation. For the standalone GraphQL-only line, see
-> [`weytani/d3-lwc-graphql`](https://github.com/weytani/d3-lwc-graphql). Inherited release
-> tags preserved as `legacy/*`; the hybrid GraphQL path is being stripped for this repo's
-> v1.0.0.
+> **Repo split (2026-08-02):** this is **d3-lwc-soql** — the pure shared-module Apex/SOQL
+> line of the former `weytani/d3-lwc` (archived). 40 charts, every one suffixed `*Soql`
+> (`d3XxxSoql` / `c-d3-xxx-soql` / ` (SOQL)` label as of v1.0.0), `soqlQuery` +
+> `recordCollection` data paths, server-side aggregation. For the standalone GraphQL-only
+> line, see [`weytani/d3-lwc-graphql`](https://github.com/weytani/d3-lwc-graphql). Inherited
+> release tags preserved as `legacy/*`; the hybrid GraphQL path was fully stripped
+> repo-wide in v1.0.0 (2026-08-03).
 
 # Salesforce D3.js Chart Component Library
 
@@ -37,13 +38,12 @@ _Gauge, Bar, Donut, Line, Scatter, Histogram, Treemap, Sankey, Force Graph, and 
 - **Drag-and-Drop Ready**: Fully configurable in Lightning App Builder
 - **Server-Side Aggregation**: GROUP BY queries run in Apex, processing 50K+ records and sending pre-bucketed results to the browser
 - **Dual Data Path**: Server-preferred when `objectApiName` is configured; client-side fallback for `recordCollection` and `soqlQuery`-only usage
-- **GraphQL Self-Fetch** (all charts): Opt-in `fetchMode="graphql"` fetches data declaratively via Salesforce's `lightning/graphql` wire adapter — no Apex controller required, FLS/sharing enforced by the platform. `auto` (default) and `apex` preserve the existing data paths; the gantt chart is GraphQL-only
 - **Server-Side Analytics**: Statistics (mean, median, stdDev) and correlation (Pearson r, linear regression) computed in Apex
 - **Configurable Limits**: Per-chart `recordLimit` property in App Builder — set your own data ceiling or use smart defaults
 - **Responsive**: Uses ResizeObserver for adaptive reflow
 - **SLDS Styled**: Consistent with Salesforce Lightning Design System
 - **Theme Support**: 4 built-in palettes + custom colors via JSON config
-- **3,384 Tests**: Comprehensive Jest test coverage across 133 suites
+- **3,202 Tests**: Comprehensive Jest test coverage across 92 suites
 
 ## 📦 Components
 
@@ -160,8 +160,9 @@ sf lightning dev app -o <your-org-alias>
 | `theme`            | String   | Color theme (Salesforce Standard, Warm, Cool, Vibrant)                           |
 | `advancedConfig`   | String   | JSON for advanced options                                                        |
 
-`soqlQuery`/`filterClause` are common to every chart **except the gantt chart**,
-which fetches exclusively via `objectApiName` + GraphQL as of 2.0 (see below).
+`soqlQuery`/`filterClause` are common to every chart, including the gantt chart — its
+Apex/SOQL path (dropped by the inherited `legacy/v2.0.0`–`v3.x` GraphQL-only releases)
+was restored in this repo's v1.0.0 (see below).
 
 ### D3 Bar Chart (Server Aggregation)
 
@@ -192,70 +193,26 @@ which fetches exclusively via `objectApiName` + GraphQL as of 2.0 (see below).
 </c-d3-bar-chart>
 ```
 
-### D3 Bar Chart (GraphQL Self-Fetch — New in 1.1)
+### D3 Gantt Chart (Apex/SOQL — restored in v1.0.0)
 
-Set `fetch-mode="graphql"` to fetch data declaratively through Salesforce's
-`lightning/graphql` wire adapter — no `D3ChartController` Apex class required.
-Field- and record-level security are enforced by the platform. The chart below
-is rendering live Opportunity Amount summed by Stage, fetched entirely via
-GraphQL (verified against a live org):
-
-![D3 Bar Chart rendering live data via GraphQL self-fetch](docs/screenshots/d3-bar-chart-graphql-self-fetch.png)
-
-```html
-<!-- GraphQL self-fetch: aggregates via the UI API GraphQL wire adapter, no Apex -->
-<c-d3-bar-chart
-  fetch-mode="graphql"
-  object-api-name="Opportunity"
-  group-by-field="StageName"
-  value-field="Amount"
-  operation="Sum"
-  height="400"
->
-</c-d3-bar-chart>
-```
-
-`fetch-mode` accepts `auto` (default — preserves the existing `recordCollection` →
-Apex priority), `apex` (force the Apex path), or `graphql` (self-fetch). The GraphQL
-path covers UI API-queryable objects with structured filters; for non-UI-API objects
-or arbitrary SOQL, use `auto`/`apex` — the Apex escape hatch remains.
-
-Every chart supports `fetch-mode`; the bar chart is shown here as the reference
-example. The gantt chart is the one exception — it fetches exclusively via GraphQL
-(see below). For a `Count` operation, the GraphQL path fetches raw rows up to the
-`recordLimit` and counts client-side, so use `auto`/`apex` for exact counts on large
-objects.
-
-### D3 Gantt Chart (GraphQL Self-Fetch — New in 2.0, BREAKING)
-
-Unlike the bar chart's additive `fetch-mode`, the gantt chart's data path is
-**GraphQL-only** as of 2.0 — the Apex `soqlQuery`/`filterClause` properties have
-been removed entirely. Set `object-api-name` plus `label-field`/`start-date-field`/
-`end-date-field` and the chart fetches its own tasks through Salesforce's
-`lightning/graphql` wire adapter, with no `D3ChartController` involved. The chart
-below is rendering 12 live Opportunity project timelines fetched entirely via
-GraphQL (verified against a live org):
-
-![D3 Gantt Chart rendering live data via GraphQL self-fetch](docs/screenshots/d3-gantt-chart-graphql-self-fetch.png)
+The inherited `legacy/v2.0.0`–`v3.x` releases made the gantt chart GraphQL-only,
+dropping its Apex `soqlQuery`/`filterClause` properties entirely. This repo's
+v1.0.0 restores the Apex/SOQL path from `legacy/v1.1.0` (the last release that
+carried it), so the gantt chart now shares the same 3-priority data flow as
+every other chart in this line: `recordCollection` → `D3ChartController.getDateRangeData`
+(server-side date-range fetch) → `executeQuery` SOQL fallback.
 
 ```html
-<!-- GraphQL self-fetch: no Apex, no soqlQuery/filterClause -->
-<c-d3-gantt-chart
+<!-- Apex/SOQL: server-side date-range fetch via D3ChartController, like every other chart -->
+<c-d3-gantt-chart-soql
   object-api-name="Opportunity"
   label-field="Name"
   start-date-field="Project_Start__c"
   end-date-field="Project_End__c"
   height="400"
 >
-</c-d3-gantt-chart>
+</c-d3-gantt-chart-soql>
 ```
-
-**Migrating an existing gantt instance:** Salesforce refuses to deploy a bundle
-that drops an `@api` property still referenced by a Lightning page, so an
-in-use instance must be detached from its page, redeployed, then re-attached
-with `object-api-name`/`label-field`/`start-date-field`/`end-date-field` in
-place of `soql-query`/`filter-clause`. See `docs/graphql-prototype-comparison.md`
-for the full cost comparison against the bar chart's additive approach.
 
 ### D3 Line Chart
 
@@ -430,7 +387,7 @@ formatCurrency(50000); // "$50,000"
 ### Project Structure
 
 ```
-d3-lwc/
+d3-lwc-soql/
 ├── force-app/main/default/
 │   ├── classes/
 │   │   ├── D3ChartController.cls
@@ -440,57 +397,60 @@ d3-lwc/
 │   │   ├── dataService/        # Data processing, limits, aggregation
 │   │   ├── themeService/       # Color palettes + sequential ramps
 │   │   ├── chartUtils/         # Shared utilities (tooltips, resize, formatting)
-│   │   ├── graphqlService/     # GraphQL query builders + result normalizers
-│   │   ├── d3Gauge/            # Phase 1
-│   │   ├── d3BarChart/
-│   │   ├── d3DonutChart/
-│   │   ├── d3LineChart/
-│   │   ├── d3ScatterPlot/
-│   │   ├── d3Histogram/
-│   │   ├── d3Treemap/
-│   │   ├── d3Sankey/
-│   │   ├── d3ForceGraph/
-│   │   ├── d3Choropleth/
-│   │   ├── d3AreaChart/        # Phase 2
-│   │   ├── d3StackedBarChart/
-│   │   ├── d3FunnelChart/
-│   │   ├── d3RadarChart/
-│   │   ├── d3Heatmap/
-│   │   ├── d3BoxPlot/
-│   │   ├── d3WaterfallChart/
-│   │   ├── d3BulletChart/
-│   │   ├── d3CalendarHeatmap/
-│   │   ├── d3SparklineGrid/
-│   │   ├── d3PieChart/         # Phase 3
-│   │   ├── d3HorizontalBarChart/
-│   │   ├── d3LollipopChart/
-│   │   ├── d3ProgressBar/
-│   │   ├── d3DivergingBarChart/
-│   │   ├── d3WaffleChart/
-│   │   ├── d3SunburstChart/
-│   │   ├── d3BubbleChart/
-│   │   ├── d3ChordDiagram/
-│   │   ├── d3GanttChart/
-│   │   ├── d3DotPlot/          # Phase 4
-│   │   ├── d3SortedBarChart/
-│   │   ├── d3StepChart/
-│   │   ├── d3SlopeChart/
-│   │   ├── d3StackedHorizontalBar/
-│   │   ├── d3IconArray/
-│   │   ├── d3NormalizedBar/
-│   │   ├── d3VariableColorLine/
-│   │   ├── d3BandChart/
-│   │   └── d3DifferenceChart/
+│   │   ├── d3GaugeSoql/        # Phase 1
+│   │   ├── d3BarChartSoql/
+│   │   ├── d3DonutChartSoql/
+│   │   ├── d3LineChartSoql/
+│   │   ├── d3ScatterPlotSoql/
+│   │   ├── d3HistogramSoql/
+│   │   ├── d3TreemapSoql/
+│   │   ├── d3SankeySoql/
+│   │   ├── d3ForceGraphSoql/
+│   │   ├── d3ChoroplethSoql/
+│   │   ├── d3AreaChartSoql/    # Phase 2
+│   │   ├── d3StackedBarChartSoql/
+│   │   ├── d3FunnelChartSoql/
+│   │   ├── d3RadarChartSoql/
+│   │   ├── d3HeatmapSoql/
+│   │   ├── d3BoxPlotSoql/
+│   │   ├── d3WaterfallChartSoql/
+│   │   ├── d3BulletChartSoql/
+│   │   ├── d3CalendarHeatmapSoql/
+│   │   ├── d3SparklineGridSoql/
+│   │   ├── d3PieChartSoql/     # Phase 3
+│   │   ├── d3HorizontalBarChartSoql/
+│   │   ├── d3LollipopChartSoql/
+│   │   ├── d3ProgressBarSoql/
+│   │   ├── d3DivergingBarChartSoql/
+│   │   ├── d3WaffleChartSoql/
+│   │   ├── d3SunburstChartSoql/
+│   │   ├── d3BubbleChartSoql/
+│   │   ├── d3ChordDiagramSoql/
+│   │   ├── d3GanttChartSoql/
+│   │   ├── d3DotPlotSoql/      # Phase 4
+│   │   ├── d3SortedBarChartSoql/
+│   │   ├── d3StepChartSoql/
+│   │   ├── d3SlopeChartSoql/
+│   │   ├── d3StackedHorizontalBarSoql/
+│   │   ├── d3IconArraySoql/
+│   │   ├── d3NormalizedBarSoql/
+│   │   ├── d3VariableColorLineSoql/
+│   │   ├── d3BandChartSoql/
+│   │   └── d3DifferenceChartSoql/
+│   ├── flexipages/              # d3_soql_showcase_1..4 (10 charts each)
+│   ├── tabs/                    # d3_soql_showcase_1..4
+│   ├── permissionsets/          # D3_Soql_Showcase (tab visibility)
 │   └── staticresources/
 │       ├── d3                  # D3.js v7 (full build, no file extension)
 │       ├── d3Sankey.js         # Sankey layout plugin
 │       └── usStates            # US states GeoJSON
 ├── jest.config.js
 ├── package.json
-├── PROJECT-SPEC.md
-├── IMPLEMENTATION-BLUEPRINT.md
 └── README.md
 ```
+
+No `graphqlService` module and no per-chart `fetchMode`/GraphQL surface remain anywhere
+in this tree as of v1.0.0 — the hybrid path was stripped repo-wide.
 
 ## 🧪 Testing
 
@@ -502,7 +462,7 @@ npm test
 npm test -- --coverage
 ```
 
-**Test Coverage:** 3,384 tests across 133 suites (includes server-side aggregation and GraphQL self-fetch path tests).
+**Test Coverage:** 3,202 tests across 92 suites (unit, integration, and e2e tiers per `*Soql` bundle, covering the Apex/SOQL and server-side aggregation data paths only — no GraphQL tier remains).
 
 > Note: this Jest config runs the full suite — there is no per-component `--testPathPattern` narrowing flag. The pre-commit hook (husky + lint-staged) runs the relevant tests on staged files automatically.
 
