@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the d3SlopeChart Lightning Web Component.
+// ABOUTME: End-to-end lifecycle tests for the d3SlopeChartSoql Lightning Web Component.
 // ABOUTME: Verifies full pipeline: D3 load, delta computation, connecting-line rendering, cleanup, and multi-instance isolation.
 
 import { createElement } from "lwc";
-import D3SlopeChart from "c/d3SlopeChart";
+import D3SlopeChartSoql from "c/d3SlopeChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -87,8 +87,8 @@ function flushPromises() {
 let consoleErrorSpy;
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-slope-chart", {
-    is: D3SlopeChart
+  const element = createElement("c-d3-slope-chart-soql", {
+    is: D3SlopeChartSoql
   });
 
   Object.assign(element, {
@@ -105,7 +105,7 @@ async function createChart(props = {}) {
   return element;
 }
 
-describe("c-d3-slope-chart e2e", () => {
+describe("c-d3-slope-chart-soql e2e", () => {
   let mockD3;
 
   beforeEach(() => {
