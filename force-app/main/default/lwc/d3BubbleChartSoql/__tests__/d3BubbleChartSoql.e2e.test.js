@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the d3BubbleChart Lightning Web Component.
+// ABOUTME: End-to-end lifecycle tests for the d3BubbleChartSoql Lightning Web Component.
 // ABOUTME: Verifies full pipeline: D3 load, bubble parsing, SVG rendering, cleanup, and multi-instance isolation.
 
 import { createElement } from "lwc";
-import D3BubbleChart from "c/d3BubbleChart";
+import D3BubbleChartSoql from "c/d3BubbleChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -142,8 +142,8 @@ function flushPromises() {
 let consoleErrorSpy;
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-bubble-chart", {
-    is: D3BubbleChart
+  const element = createElement("c-d3-bubble-chart-soql", {
+    is: D3BubbleChartSoql
   });
 
   Object.assign(element, {
@@ -165,7 +165,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-bubble-chart e2e", () => {
+describe("c-d3-bubble-chart-soql e2e", () => {
   let mockD3;
 
   beforeEach(() => {

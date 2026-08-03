@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3BubbleChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3BubbleChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, size encoding (scaleSqrt), config, events, tooltip, resize, server xy data, and error recovery.
 
 import { createElement } from "lwc";
-import D3BubbleChart from "c/d3BubbleChart";
+import D3BubbleChartSoql from "c/d3BubbleChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getXYData from "@salesforce/apex/D3ChartController.getXYData";
@@ -175,7 +175,7 @@ const SERVER_XY = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-bubble-chart", () => {
+describe("c-d3-bubble-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -221,8 +221,8 @@ describe("c-d3-bubble-chart", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-bubble-chart", {
-      is: D3BubbleChart
+    element = createElement("c-d3-bubble-chart-soql", {
+      is: D3BubbleChartSoql
     });
 
     Object.assign(element, {
@@ -247,8 +247,8 @@ describe("c-d3-bubble-chart", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", () => {
-      element = createElement("c-d3-bubble-chart", {
-        is: D3BubbleChart
+      element = createElement("c-d3-bubble-chart-soql", {
+        is: D3BubbleChartSoql
       });
       element.xAxisField = "Amount";
       element.yAxisField = "Probability";

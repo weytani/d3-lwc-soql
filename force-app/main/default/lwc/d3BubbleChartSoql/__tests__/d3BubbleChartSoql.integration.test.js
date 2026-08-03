@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3BubbleChart verifying real service pipelines (dataService, themeService, chartUtils).
+// ABOUTME: Integration tests for d3BubbleChartSoql verifying real service pipelines (dataService, themeService, chartUtils).
 // ABOUTME: Only D3, Apex, NavigationMixin, and ShowToastEvent are mocked; all utility services use real implementations.
 
 import { createElement } from "lwc";
-import D3BubbleChart from "c/d3BubbleChart";
+import D3BubbleChartSoql from "c/d3BubbleChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 // ShowToastEvent is imported by the component; we mock it below
@@ -154,7 +154,7 @@ const flushPromises = () => new Promise(process.nextTick);
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-bubble-chart integration", () => {
+describe("c-d3-bubble-chart-soql integration", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -202,13 +202,13 @@ describe("c-d3-bubble-chart integration", () => {
   });
 
   /**
-   * Helper to create a d3BubbleChart element with default and overridden properties.
+   * Helper to create a d3BubbleChartSoql element with default and overridden properties.
    * @param {Object} props - Property overrides
    * @returns {HTMLElement} - The created element
    */
   async function createChart(props = {}) {
-    element = createElement("c-d3-bubble-chart", {
-      is: D3BubbleChart
+    element = createElement("c-d3-bubble-chart-soql", {
+      is: D3BubbleChartSoql
     });
 
     Object.assign(element, {
