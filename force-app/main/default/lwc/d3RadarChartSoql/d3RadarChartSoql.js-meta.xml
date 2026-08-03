@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>65.0</apiVersion>
     <isExposed>true</isExposed>
-    <masterLabel>D3 Radar Chart</masterLabel>
+    <masterLabel>D3 Radar Chart (SOQL)</masterLabel>
     <description
   >Multi-axis polygon overlay chart powered by D3.js for scorecards and benchmarking.</description>
     <targets>
@@ -93,16 +93,6 @@
         description="Maximum records to process. Leave empty for default."
         min="1"
         max="10000"
-      />
-
-            <!-- GraphQL Self-Fetch -->
-            <property
-        name="fetchMode"
-        type="String"
-        label="Data Source"
-        default="auto"
-        datasource="auto,apex,graphql"
-        description="How to fetch data: auto (existing priority order), apex (Apex-backed SOQL), or graphql (UI API GraphQL)"
       />
 
             <!-- Advanced -->

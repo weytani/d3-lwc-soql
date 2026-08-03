@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3RadarChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3RadarChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, polar geometry, polygon rendering, normalization, axes, tooltips, and error recovery.
 
 import { createElement } from "lwc";
-import D3RadarChart from "c/d3RadarChart";
+import D3RadarChartSoql from "c/d3RadarChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -150,7 +150,7 @@ const EIGHT_AXES_CONFIG = JSON.stringify({
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-radar-chart", () => {
+describe("c-d3-radar-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -199,8 +199,8 @@ describe("c-d3-radar-chart", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-radar-chart", {
-      is: D3RadarChart
+    element = createElement("c-d3-radar-chart-soql", {
+      is: D3RadarChartSoql
     });
 
     Object.assign(element, {
@@ -226,8 +226,8 @@ describe("c-d3-radar-chart", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-radar-chart", {
-        is: D3RadarChart
+      element = createElement("c-d3-radar-chart-soql", {
+        is: D3RadarChartSoql
       });
       element.groupByField = "Type";
       element.recordCollection = SAMPLE_DATA;
@@ -412,7 +412,9 @@ describe("c-d3-radar-chart", () => {
         Probability: (i % 100) / 100
       }));
 
-      element = createElement("c-d3-radar-chart", { is: D3RadarChart });
+      element = createElement("c-d3-radar-chart-soql", {
+        is: D3RadarChartSoql
+      });
       Object.assign(element, {
         groupByField: "Type",
         valueField: "Amount",
@@ -1170,7 +1172,9 @@ describe("c-d3-radar-chart", () => {
     });
 
     it("showChart is false when loading", () => {
-      element = createElement("c-d3-radar-chart", { is: D3RadarChart });
+      element = createElement("c-d3-radar-chart-soql", {
+        is: D3RadarChartSoql
+      });
       element.groupByField = "Type";
       element.recordCollection = SAMPLE_DATA;
       element.advancedConfig = AXES_CONFIG;
