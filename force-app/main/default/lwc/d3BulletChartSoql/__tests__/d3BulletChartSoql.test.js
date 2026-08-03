@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3BulletChart Lightning Web Component.
+// ABOUTME: Unit tests for the d3BulletChartSoql Lightning Web Component.
 // ABOUTME: Tests initialization, data handling, config, themes, events, tooltip, resize, rendering, and bullet-specific features.
 
 import { createElement } from "lwc";
-import D3BulletChart from "c/d3BulletChart";
+import D3BulletChartSoql from "c/d3BulletChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -92,7 +92,7 @@ const AGGREGATED_RESPONSE = [{ label: "Average", value: 225000 }];
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-bullet-chart", () => {
+describe("c-d3-bullet-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -138,8 +138,8 @@ describe("c-d3-bullet-chart", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-bullet-chart", {
-      is: D3BulletChart
+    element = createElement("c-d3-bullet-chart-soql", {
+      is: D3BulletChartSoql
     });
 
     Object.assign(element, {
@@ -163,8 +163,8 @@ describe("c-d3-bullet-chart", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-bullet-chart", {
-        is: D3BulletChart
+      element = createElement("c-d3-bullet-chart-soql", {
+        is: D3BulletChartSoql
       });
       element.recordCollection = SINGLE_RECORD;
 
