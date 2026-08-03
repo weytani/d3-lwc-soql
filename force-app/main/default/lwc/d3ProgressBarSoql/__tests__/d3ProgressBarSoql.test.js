@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the D3 Progress Bar chart LWC component.
+// ABOUTME: Unit tests for the D3 Progress Bar chart (SOQL) LWC component.
 // ABOUTME: Covers data processing, value/target rendering, target marker, percent label, formatting, navigation, layout retry, and edge cases.
 
 import { createElement } from "lwc";
-import D3ProgressBar from "c/d3ProgressBar";
+import D3ProgressBarSoql from "c/d3ProgressBarSoql";
 import { loadD3 } from "c/d3Lib";
 import { getColor } from "c/themeService";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
@@ -128,7 +128,9 @@ describe("d3ProgressBar", () => {
   });
 
   const createComponent = async (props = {}) => {
-    const element = createElement("c-d3-progress-bar", { is: D3ProgressBar });
+    const element = createElement("c-d3-progress-bar-soql", {
+      is: D3ProgressBarSoql
+    });
     Object.assign(element, { valueField: "Amount", ...props });
     document.body.appendChild(element);
     await Promise.resolve();
@@ -147,7 +149,9 @@ describe("d3ProgressBar", () => {
     });
 
     it("shows loading state initially", () => {
-      const el = createElement("c-d3-progress-bar", { is: D3ProgressBar });
+      const el = createElement("c-d3-progress-bar-soql", {
+        is: D3ProgressBarSoql
+      });
       el.valueField = "Amount";
       document.body.appendChild(el);
       const spinner = el.shadowRoot.querySelector("lightning-spinner");

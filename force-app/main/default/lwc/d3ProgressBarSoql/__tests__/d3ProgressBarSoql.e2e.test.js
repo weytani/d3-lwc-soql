@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the d3ProgressBar LWC component.
+// ABOUTME: End-to-end lifecycle tests for the d3ProgressBarSoql LWC component.
 // ABOUTME: Verifies full render pipeline, SOQL fetch, navigation, multi-instance isolation, and pristine console with real chartUtils and themeService.
 
 import { createElement } from "lwc";
-import D3ProgressBar from "c/d3ProgressBar";
+import D3ProgressBarSoql from "c/d3ProgressBarSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -100,7 +100,9 @@ let consoleWarnSpy;
 const flushPromises = () => new Promise(process.nextTick);
 
 async function createProgressBar(props = {}) {
-  const element = createElement("c-d3-progress-bar", { is: D3ProgressBar });
+  const element = createElement("c-d3-progress-bar-soql", {
+    is: D3ProgressBarSoql
+  });
   Object.assign(element, {
     valueField: "Amount",
     height: 80,

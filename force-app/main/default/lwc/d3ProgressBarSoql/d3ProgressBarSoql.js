@@ -1,6 +1,6 @@
-// ABOUTME: D3 Progress Bar chart Lightning Web Component.
+// ABOUTME: D3 Progress Bar chart (SOQL) Lightning Web Component.
 // ABOUTME: Renders a single KPI value as a horizontal track filled to value/target with an optional target marker and percent label.
-import { LightningElement, api, track, wire } from "lwc";
+import { LightningElement, api, track } from "lwc";
 import { loadD3 } from "c/d3Lib";
 import { getColor } from "c/themeService";
 import {
@@ -16,13 +16,13 @@ import {
 import { NavigationMixin } from "lightning/navigation";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
-import { gql, graphql } from "lightning/graphql";
-import { buildRecordQuery, normalizeRecordsGeneric } from "c/graphqlService";
 
 // Track background color (light gray)
 const TRACK_COLOR = "#e0e0e0";
 
-export default class D3ProgressBar extends NavigationMixin(LightningElement) {
+export default class D3ProgressBarSoql extends NavigationMixin(
+  LightningElement
+) {
   // ═══════════════════════════════════════════════════════════════
   // PUBLIC API PROPERTIES
   // ═══════════════════════════════════════════════════════════════
@@ -53,12 +53,6 @@ export default class D3ProgressBar extends NavigationMixin(LightningElement) {
 
   /** Optional WHERE clause fragment for server-side aggregation */
   @api filterClause = "";
-
-  /** Fetch-mode selector: "auto" (default, existing priority order), "apex", or "graphql". */
-  @api fetchMode = "auto";
-
-  /** Structured filter for the GraphQL path: { field, operator, value }. */
-  @api graphqlFilter;
 
   // ═══════════════════════════════════════════════════════════════
   // TRACKED STATE
@@ -134,65 +128,6 @@ export default class D3ProgressBar extends NavigationMixin(LightningElement) {
   }
 
   // ═══════════════════════════════════════════════════════════════
-  // GRAPHQL SELF-FETCH PATH (Approach A — additive, CT-REC)
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Reactive GraphQL query for the self-fetch path. Returns undefined (so the wire
-   * is skipped) unless fetchMode is "graphql" and objectApiName/valueField are set.
-   * PROGRESS_BAR has no per-chart CHART_LIMITS cap (null — server GROUP BY, single
-   * row), so this uses the general 2000 bounded fallback rather than a chart-specific
-   * constant.
-   */
-  get gqlQuery() {
-    if (this.fetchMode !== "graphql") return undefined;
-    if (!this.objectApiName || !this.valueField) return undefined;
-    let queryString;
-    try {
-      queryString = buildRecordQuery({
-        objectApiName: this.objectApiName,
-        fields: [this.valueField],
-        filter: this.graphqlFilter,
-        first: 2000
-      });
-    } catch {
-      // Unsupported config: leave the wire un-provisioned; error surfaces below.
-      return undefined;
-    }
-    return gql`
-      ${queryString}
-    `;
-  }
-
-  @wire(graphql, { query: "$gqlQuery" })
-  wiredRecord({ data, errors }) {
-    if (this.fetchMode !== "graphql") return;
-    if (errors) {
-      this.error = this._formatGqlErrors(errors);
-      this.isLoading = false;
-      return;
-    }
-    if (!data) return; // initial undefined emission
-    try {
-      const records = normalizeRecordsGeneric(data, {
-        objectApiName: this.objectApiName,
-        fields: [this.valueField]
-      });
-      this.processData(records);
-      this.error = null;
-      this.chartRendered = false; // force renderedCallback to re-initialize the SVG
-    } catch (e) {
-      this.error = e.message;
-    }
-    this.isLoading = false;
-  }
-
-  _formatGqlErrors(errors) {
-    const list = Array.isArray(errors) ? errors : [errors];
-    return list.map((e) => e?.message || e).join("; ") || "GraphQL error";
-  }
-
-  // ═══════════════════════════════════════════════════════════════
   // LIFECYCLE HOOKS
   // ═══════════════════════════════════════════════════════════════
 
@@ -202,7 +137,7 @@ export default class D3ProgressBar extends NavigationMixin(LightningElement) {
       await this.loadData();
     } catch (e) {
       this.error = e.message || "Failed to initialize chart";
-      console.error("D3ProgressBar initialization error:", e);
+      console.error("D3ProgressBarSoql initialization error:", e);
     } finally {
       this.isLoading = false;
     }
@@ -238,11 +173,6 @@ export default class D3ProgressBar extends NavigationMixin(LightningElement) {
   // ═══════════════════════════════════════════════════════════════
 
   async loadData() {
-    // GraphQL path is handled reactively by the @wire(graphql) — nothing to do here.
-    if (this.fetchMode === "graphql") {
-      return;
-    }
-
     // Priority 1: Use recordCollection if provided (take first record's value)
     if (this.recordCollection && this.recordCollection.length > 0) {
       this.processData(this.recordCollection);

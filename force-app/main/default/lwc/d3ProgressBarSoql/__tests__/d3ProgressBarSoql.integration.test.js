@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3ProgressBar using real themeService and chartUtils modules.
+// ABOUTME: Integration tests for d3ProgressBarSoql using real themeService and chartUtils modules.
 // ABOUTME: Validates the percent-label pipeline, palette color flow, and aggregated value flow into the rendered rects.
 
 import { createElement } from "lwc";
-import D3ProgressBar from "c/d3ProgressBar";
+import D3ProgressBarSoql from "c/d3ProgressBarSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -81,7 +81,9 @@ const createMockD3 = () => {
 const flushPromises = () => new Promise(process.nextTick);
 
 const createChart = async (props = {}) => {
-  const element = createElement("c-d3-progress-bar", { is: D3ProgressBar });
+  const element = createElement("c-d3-progress-bar-soql", {
+    is: D3ProgressBarSoql
+  });
   Object.assign(element, { valueField: "Amount", ...props });
   document.body.appendChild(element);
   await flushPromises();
