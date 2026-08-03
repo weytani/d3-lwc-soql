@@ -1,6 +1,6 @@
-// ABOUTME: D3 Calendar Heatmap Lightning Web Component.
+// ABOUTME: D3 Calendar Heatmap (SOQL) Lightning Web Component.
 // ABOUTME: Displays daily activity as a GitHub-contribution-style grid with year navigation.
-import { LightningElement, api, track, wire } from "lwc";
+import { LightningElement, api, track } from "lwc";
 import { loadD3 } from "c/d3Lib";
 import {
   prepareData,
@@ -22,8 +22,6 @@ import {
 } from "c/chartUtils";
 import { NavigationMixin } from "lightning/navigation";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
-import { gql, graphql } from "lightning/graphql";
-import { buildRecordQuery, normalizeRecordsGeneric } from "c/graphqlService";
 
 const MONTH_LABELS = [
   "Jan",
@@ -47,7 +45,7 @@ const WEEKDAY_LABELS = [
 const EMPTY_DAY_COLOR = "#ebedf0";
 const COLOR_STEPS = 5;
 
-export default class D3CalendarHeatmap extends NavigationMixin(
+export default class D3CalendarHeatmapSoql extends NavigationMixin(
   LightningElement
 ) {
   // ═══════════════════════════════════════════════════════════════
@@ -92,12 +90,6 @@ export default class D3CalendarHeatmap extends NavigationMixin(
 
   /** Maximum records to process (overrides default limit) */
   @api recordLimit;
-
-  /** Fetch-mode selector: "auto" (default, existing priority order), "apex", or "graphql". */
-  @api fetchMode = "auto";
-
-  /** Structured filter for the GraphQL path: { field, operator, value }. */
-  @api graphqlFilter;
 
   // ═══════════════════════════════════════════════════════════════
   // TRACKED STATE
@@ -158,76 +150,6 @@ export default class D3CalendarHeatmap extends NavigationMixin(
   }
 
   // ═══════════════════════════════════════════════════════════════
-  // GRAPHQL SELF-FETCH PATH (Approach A — additive, CT-REC)
-  // ═══════════════════════════════════════════════════════════════
-
-  /**
-   * Reactive GraphQL query for the self-fetch path. Returns undefined (so the
-   * wire is skipped) unless fetchMode is "graphql" and objectApiName/dateField
-   * are set. Calendar heatmap has no server-side aggregate: it always fetches
-   * raw records for dateField and (if set) valueField, then feeds the existing
-   * recordCollection processing path (_prepareRawData + per-render day
-   * aggregation), same as recordCollection/soqlQuery.
-   */
-  get gqlQuery() {
-    if (this.fetchMode !== "graphql") return undefined;
-    if (!this.objectApiName || !this.dateField) return undefined;
-    const fields = [
-      ...new Set([this.dateField, this.valueField].filter(Boolean))
-    ];
-    let queryString;
-    try {
-      queryString = buildRecordQuery({
-        objectApiName: this.objectApiName,
-        fields,
-        filter: this.graphqlFilter,
-        first: this.recordLimit || 2000
-      });
-    } catch {
-      // Unsupported config: leave the wire un-provisioned; error surfaces below.
-      return undefined;
-    }
-    return gql`
-      ${queryString}
-    `;
-  }
-
-  @wire(graphql, { query: "$gqlQuery" })
-  wiredRecords({ data, errors }) {
-    if (this.fetchMode !== "graphql") return;
-    if (errors) {
-      this.error = this._formatGqlErrors(errors);
-      this.isLoading = false;
-      return;
-    }
-    if (!data) return; // initial undefined emission
-    try {
-      const fields = [
-        ...new Set([this.dateField, this.valueField].filter(Boolean))
-      ];
-      const records = normalizeRecordsGeneric(data, {
-        objectApiName: this.objectApiName,
-        fields
-      });
-      this.rawData = this._prepareRawData(records);
-      if (this.rawData.length === 0) {
-        this.error = "No data after aggregation";
-      } else {
-        this.error = null;
-        this.chartRendered = false; // force renderedCallback to re-initialize the SVG
-      }
-    } catch (e) {
-      this.error = e.message;
-    }
-    this.isLoading = false;
-  }
-
-  _formatGqlErrors(errors) {
-    const list = Array.isArray(errors) ? errors : [errors];
-    return list.map((e) => e?.message || e).join("; ") || "GraphQL error";
-  }
-
-  // ═══════════════════════════════════════════════════════════════
   // LIFECYCLE HOOKS
   // ═══════════════════════════════════════════════════════════════
 
@@ -242,7 +164,7 @@ export default class D3CalendarHeatmap extends NavigationMixin(
       await this.loadData();
     } catch (e) {
       this.error = e.message || "Failed to initialize chart";
-      console.error("D3CalendarHeatmap initialization error:", e);
+      console.error("D3CalendarHeatmapSoql initialization error:", e);
     } finally {
       this.isLoading = false;
     }
@@ -278,11 +200,6 @@ export default class D3CalendarHeatmap extends NavigationMixin(
   // ═══════════════════════════════════════════════════════════════
 
   async loadData() {
-    // GraphQL path is handled reactively by the @wire(graphql) — nothing to do here.
-    if (this.fetchMode === "graphql") {
-      return;
-    }
-
     if (this.recordCollection && this.recordCollection.length > 0) {
       this.rawData = this._prepareRawData([...this.recordCollection]);
       return;

@@ -1,8 +1,8 @@
-// ABOUTME: Unit tests for the d3CalendarHeatmap Lightning Web Component.
+// ABOUTME: Unit tests for the d3CalendarHeatmapSoql Lightning Web Component.
 // ABOUTME: Tests initialization, calendar grid, year navigation, data aggregation, tooltips, and rendering.
 
 import { createElement } from "lwc";
-import D3CalendarHeatmap from "c/d3CalendarHeatmap";
+import D3CalendarHeatmapSoql from "c/d3CalendarHeatmapSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import { getSequentialRamp } from "c/themeService";
@@ -125,7 +125,7 @@ const SINGLE_RECORD = [{ CloseDate: "2025-05-01", Amount: 100 }];
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-calendar-heatmap", () => {
+describe("c-d3-calendar-heatmap-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -170,8 +170,8 @@ describe("c-d3-calendar-heatmap", () => {
 
   // Helper to create element with properties
   async function createChart(props = {}) {
-    element = createElement("c-d3-calendar-heatmap", {
-      is: D3CalendarHeatmap
+    element = createElement("c-d3-calendar-heatmap-soql", {
+      is: D3CalendarHeatmapSoql
     });
 
     Object.assign(element, {
@@ -197,8 +197,8 @@ describe("c-d3-calendar-heatmap", () => {
 
   describe("initialization", () => {
     it("shows loading state initially", async () => {
-      element = createElement("c-d3-calendar-heatmap", {
-        is: D3CalendarHeatmap
+      element = createElement("c-d3-calendar-heatmap-soql", {
+        is: D3CalendarHeatmapSoql
       });
       element.dateField = "CloseDate";
       element.recordCollection = SAMPLE_DATA;
@@ -475,8 +475,8 @@ describe("c-d3-calendar-heatmap", () => {
       }));
 
       const toastHandler = jest.fn();
-      element = createElement("c-d3-calendar-heatmap", {
-        is: D3CalendarHeatmap
+      element = createElement("c-d3-calendar-heatmap-soql", {
+        is: D3CalendarHeatmapSoql
       });
       element.addEventListener("lightning__showtoast", toastHandler);
       Object.assign(element, {
@@ -1233,8 +1233,8 @@ describe("c-d3-calendar-heatmap", () => {
     });
 
     it("showChart is false when loading", () => {
-      element = createElement("c-d3-calendar-heatmap", {
-        is: D3CalendarHeatmap
+      element = createElement("c-d3-calendar-heatmap-soql", {
+        is: D3CalendarHeatmapSoql
       });
       element.dateField = "CloseDate";
       element.recordCollection = SAMPLE_DATA;
