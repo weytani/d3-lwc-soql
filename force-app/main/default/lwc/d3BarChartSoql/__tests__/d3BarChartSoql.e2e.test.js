@@ -1,8 +1,8 @@
-// ABOUTME: End-to-end lifecycle tests for the d3BarChart Lightning Web Component.
+// ABOUTME: End-to-end lifecycle tests for the d3BarChartSoql Lightning Web Component.
 // ABOUTME: Verifies full pipeline: D3 load, data aggregation, SVG rendering, cleanup, and multi-instance isolation.
 
 import { createElement } from "lwc";
-import D3BarChart from "c/d3BarChart";
+import D3BarChartSoql from "c/d3BarChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -135,8 +135,8 @@ function flushPromises() {
 let consoleErrorSpy;
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-bar-chart", {
-    is: D3BarChart
+  const element = createElement("c-d3-bar-chart-soql", {
+    is: D3BarChartSoql
   });
 
   Object.assign(element, {
@@ -157,7 +157,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-bar-chart e2e", () => {
+describe("c-d3-bar-chart-soql e2e", () => {
   let mockD3;
 
   beforeEach(() => {
