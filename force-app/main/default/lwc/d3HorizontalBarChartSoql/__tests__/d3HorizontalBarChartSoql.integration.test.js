@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3HorizontalBarChart verifying real service pipelines (dataService, themeService, chartUtils).
+// ABOUTME: Integration tests for d3HorizontalBarChartSoql verifying real service pipelines (dataService, themeService, chartUtils).
 // ABOUTME: Only D3, Apex, NavigationMixin, and ShowToastEvent are mocked; all utility services use real implementations.
 
 import { createElement } from "lwc";
-import D3HorizontalBarChart from "c/d3HorizontalBarChart";
+import D3HorizontalBarChartSoql from "c/d3HorizontalBarChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 // ShowToastEvent is imported by the component; we mock it below
@@ -124,7 +124,7 @@ const flushPromises = () => new Promise(process.nextTick);
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-horizontal-bar-chart integration", () => {
+describe("c-d3-horizontal-bar-chart-soql integration", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -172,13 +172,13 @@ describe("c-d3-horizontal-bar-chart integration", () => {
   });
 
   /**
-   * Helper to create a d3HorizontalBarChart element with default and overridden properties.
+   * Helper to create a d3HorizontalBarChartSoql element with default and overridden properties.
    * @param {Object} props - Property overrides
    * @returns {HTMLElement} - The created element
    */
   async function createChart(props = {}) {
-    element = createElement("c-d3-horizontal-bar-chart", {
-      is: D3HorizontalBarChart
+    element = createElement("c-d3-horizontal-bar-chart-soql", {
+      is: D3HorizontalBarChartSoql
     });
 
     Object.assign(element, {
@@ -433,8 +433,8 @@ describe("c-d3-horizontal-bar-chart integration", () => {
         Amount: (i + 1) * 10
       }));
 
-      element = createElement("c-d3-horizontal-bar-chart", {
-        is: D3HorizontalBarChart
+      element = createElement("c-d3-horizontal-bar-chart-soql", {
+        is: D3HorizontalBarChartSoql
       });
 
       // Capture dispatched events via listener before appending to DOM
@@ -471,8 +471,8 @@ describe("c-d3-horizontal-bar-chart integration", () => {
         Amount: (i + 1) * 5
       }));
 
-      element = createElement("c-d3-horizontal-bar-chart", {
-        is: D3HorizontalBarChart
+      element = createElement("c-d3-horizontal-bar-chart-soql", {
+        is: D3HorizontalBarChartSoql
       });
 
       const toastHandler = jest.fn();
