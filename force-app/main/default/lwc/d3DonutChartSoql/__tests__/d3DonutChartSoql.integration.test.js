@@ -1,8 +1,8 @@
-// ABOUTME: Integration tests for d3DonutChart verifying real service interactions.
+// ABOUTME: Integration tests for d3DonutChartSoql verifying real service interactions.
 // ABOUTME: Tests real dataService aggregation, themeService colors, and chartUtils formatting against mock D3 rendering.
 
 import { createElement } from "lwc";
-import D3DonutChart from "c/d3DonutChart";
+import D3DonutChartSoql from "c/d3DonutChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 
@@ -112,8 +112,8 @@ const SAMPLE_DATA = [
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 async function createChart(props = {}) {
-  const element = createElement("c-d3-donut-chart", {
-    is: D3DonutChart
+  const element = createElement("c-d3-donut-chart-soql", {
+    is: D3DonutChartSoql
   });
 
   Object.assign(element, {
@@ -139,7 +139,7 @@ async function createChart(props = {}) {
 // TEST SUITE
 // ═══════════════════════════════════════════════════════════════
 
-describe("c-d3-donut-chart integration", () => {
+describe("c-d3-donut-chart-soql integration", () => {
   let mockD3;
   let consoleErrorSpy;
   let consoleWarnSpy;

@@ -2,7 +2,7 @@
 // ABOUTME: Covers initialization, data sources, aggregation, themes, config, legend, events, tooltips, and responsive behavior.
 
 import { createElement } from "lwc";
-import D3DonutChart from "c/d3DonutChart";
+import D3DonutChartSoql from "c/d3DonutChartSoql";
 import { loadD3 } from "c/d3Lib";
 import executeQuery from "@salesforce/apex/D3ChartController.executeQuery";
 import getAggregatedData from "@salesforce/apex/D3ChartController.getAggregatedData";
@@ -120,7 +120,7 @@ const SAMPLE_DATA = [
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe("c-d3-donut-chart", () => {
+describe("c-d3-donut-chart-soql", () => {
   let element;
   let mockD3;
   let consoleErrorSpy;
@@ -166,8 +166,8 @@ describe("c-d3-donut-chart", () => {
   });
 
   async function createChart(props = {}) {
-    element = createElement("c-d3-donut-chart", {
-      is: D3DonutChart
+    element = createElement("c-d3-donut-chart-soql", {
+      is: D3DonutChartSoql
     });
 
     Object.assign(element, {
@@ -189,8 +189,8 @@ describe("c-d3-donut-chart", () => {
 
   describe("initialization", () => {
     it("shows loading spinner initially", () => {
-      element = createElement("c-d3-donut-chart", {
-        is: D3DonutChart
+      element = createElement("c-d3-donut-chart-soql", {
+        is: D3DonutChartSoql
       });
       element.groupByField = "StageName";
       element.recordCollection = SAMPLE_DATA;
